@@ -32,10 +32,14 @@ export const viewport = {
   initialScale: 1,
 };
 
+// Runs before first paint so the saved theme applies without a flash.
+const THEME_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");var t="dark";try{var s=localStorage.getItem("uably-homepage-theme");if(s==="light"||s==="dark")t=s}catch(e){}d.dataset.theme=t;if(location.pathname.indexOf("/fr")===0)d.lang="fr-CA";var m=document.querySelector(\x27meta[name="theme-color"]\x27);if(m)m.content=t==="dark"?"#070a14":"#f5f7fc";document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector(\x27meta[name="theme-color"]\x27);if(m)m.content=d.dataset.theme==="dark"?"#070a14":"#f5f7fc"})})();`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {GTM_ID ? (
           <script
             id="gtm-base"
@@ -51,7 +55,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body data-bg="gradient">
+      <body>
         {GTM_ID ? (
           <noscript>
             <iframe

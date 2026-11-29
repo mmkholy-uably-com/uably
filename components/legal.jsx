@@ -330,7 +330,7 @@ export default function LegalPage({ lang }) {
   const t = PRIVACY[lang];
   return (
     <>
-      <header style={{ position: "sticky", top: 0, zIndex: 50, padding: "16px 0", background: "rgba(7,10,20,.82)", backdropFilter: "blur(18px) saturate(160%)", WebkitBackdropFilter: "blur(18px) saturate(160%)", borderBottom: "1px solid var(--line)" }}>
+      <header style={{ position: "sticky", top: 0, zIndex: 50, padding: "16px 0", background: "color-mix(in srgb, var(--bg) 82%, transparent)", backdropFilter: "blur(18px) saturate(160%)", WebkitBackdropFilter: "blur(18px) saturate(160%)", borderBottom: "1px solid var(--line)" }}>
         <div className="wrap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
           <Link href={t.backHref} aria-label="Uably home"><Logo size={30} /></Link>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
