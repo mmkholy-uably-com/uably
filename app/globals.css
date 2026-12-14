@@ -158,9 +158,27 @@ button{font-family:inherit}
 .home .card.new .n:after{content:" · NEW";color:var(--blue-hi)}
 [lang|="fr"] .home .card.new .n:after{content:" · NOUVEAU"}
 
+/* government readiness */
+.home .gov{padding-top:0}
+.home .gov h2{max-width:17ch}
+.home .gov h2 span{display:block}
+.home .gov-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.home .gov-rows{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+.home .gov-row{display:grid;grid-template-columns:minmax(110px,.3fr) 1fr;gap:12px 28px;padding:28px}
+.home .gov-row+.gov-row{border-top:1px solid var(--line)}
+.home .gov-row .mono{padding-top:4px}
+.home .gov-row p{color:var(--ink-dim)}
+.home .gov-tiles{display:grid;gap:18px}
+.home .gov-tile{position:relative;overflow:hidden;padding:26px 28px 26px 32px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.home .gov-tile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.home .gov-tile h3{font-size:22px;line-height:1.2;margin-bottom:8px}
+.home .gov-tile p{color:var(--ink-dim);font-size:15px}
+.home .gov-foot{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-top:30px}
+.home .gov-foot p{max-width:68ch;color:var(--ink-dim);font-size:14px}
+
 /* approach */
 .home .approach{background:var(--bg-elev);border-block:1px solid var(--line)}
-.home .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.home .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .home .step{position:relative;padding:30px 28px 32px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
 .home .step .mono{display:block;margin-bottom:46px}
 .home .step h3{font-size:26px;margin-bottom:10px}
@@ -183,8 +201,8 @@ button{font-family:inherit}
 .home .foot a:hover{color:var(--ink)}
 .home .foot .copy{flex-basis:100%;color:var(--ink-mute);font-size:13px}
 
-@media(max-width:1080px){.home .nav{display:none}.home .lang{margin-left:auto}.home .cards{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.home .hero-grid{grid-template-columns:1fr;min-height:0;padding-block:44px 70px;gap:10px}.home .scene{max-width:420px;order:-1}.home .stats{grid-template-columns:1fr 1fr}.home .stat:nth-child(3){border-left:0}.home .stat:nth-child(n+3){border-top:1px solid var(--line)}.home .steps{grid-template-columns:1fr}}
-@media(max-width:620px){.home .bar{height:66px;gap:10px}.home .top .btn{padding:10px 14px;min-height:40px;font-size:14px}.home .top .btn svg{display:none}.home .brand{font-size:26px}.home .brand img{width:22px;height:27px}.home .cards{grid-template-columns:1fr}.home .card{min-height:0}.home .scene{max-width:340px}.home .tag3d{font-size:10px;padding:7px 10px}.home .t1{left:-2%;top:6%}.home .t2{right:-2%;top:auto;bottom:22%}.home .t3{left:-2%;bottom:4%}.home .head{margin-bottom:34px}}
+@media(max-width:1080px){.home .nav{display:none}.home .lang{margin-left:auto}.home .cards{grid-template-columns:1fr 1fr}.home .steps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.home .hero-grid{grid-template-columns:1fr;min-height:0;padding-block:44px 70px;gap:10px}.home .scene{max-width:420px;order:-1}.home .stats{grid-template-columns:1fr 1fr}.home .stat:nth-child(3){border-left:0}.home .stat:nth-child(n+3){border-top:1px solid var(--line)}.home .steps,.home .gov-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.home .bar{height:66px;gap:10px}.home .top .btn{padding:10px 14px;min-height:40px;font-size:14px}.home .top .btn svg{display:none}.home .brand{font-size:26px}.home .brand img{width:22px;height:27px}.home .cards{grid-template-columns:1fr}.home .card{min-height:0}.home .gov-row{grid-template-columns:1fr;padding:22px}.home .scene{max-width:340px}.home .tag3d{font-size:10px;padding:7px 10px}.home .t1{left:-2%;top:6%}.home .t2{right:-2%;top:auto;bottom:22%}.home .t3{left:-2%;bottom:4%}.home .head{margin-bottom:34px}}
 @media(max-width:380px){.home .icon-btn{width:38px;height:38px}.home .top .btn{padding:9px 12px;font-size:13px}.home .stat{padding:20px}.home .actions .btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .home .reveal{opacity:1;transform:none}}

@@ -19,6 +19,9 @@ const ICONS = {
   cross: (<><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="8" /></>),
   code: <path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16" />,
   alert: (<><path d="M12 3 2 20h20L12 3Z" /><path d="M12 10v4M12 17h.01" /></>),
+  lock: (<><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2" /></>),
+  user: (<><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>),
+  server: (<><rect x="3" y="4" width="18" height="6" rx="1.5" /><rect x="3" y="14" width="18" height="6" rx="1.5" /><path d="M7 7h.01M7 17h.01" /></>),
 };
 
 // Shared by the legal pages.
@@ -91,6 +94,7 @@ function Header({ t }) {
         </a>
         <nav className="nav" aria-label={t.nav.aria}>
           <a href="#services">{t.nav.services}</a>
+          <a href="#government">{t.nav.government}</a>
           <a href="#approach">{t.nav.approach}</a>
           <a href="#contact">{t.nav.contact}</a>
         </nav>
@@ -206,6 +210,39 @@ function Services({ t }) {
   );
 }
 
+function Government({ t }) {
+  const g = t.government;
+  return (
+    <section className="section gov" id="government">
+      <div className="wrap">
+        <SectionHead eyebrow={g.eyebrow} title={g.title} dim={g.titleDim} intro={g.intro} />
+        <div className="gov-grid">
+          <div className="gov-rows reveal">
+            {g.rows.map((row) => (
+              <div className="gov-row" key={row.label}>
+                <span className="mono">{row.label}</span>
+                <p>{row.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="gov-tiles">
+            {g.tiles.map((tile) => (
+              <div className="gov-tile reveal" key={tile.title}>
+                <h3>{tile.title}</h3>
+                <p>{tile.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="gov-foot reveal">
+          <p>{g.note}</p>
+          <BookLink location="government">{g.cta}</BookLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Approach({ t }) {
   const a = t.approach;
   return (
@@ -252,6 +289,7 @@ function Footer({ t }) {
           <img src={LOGO_SRC} alt="" width="20" height="24" /><span translate="no">ably</span>
         </span>
         <a href="#services">{t.nav.services}</a>
+        <a href="#government">{t.nav.government}</a>
         <a href="#approach">{t.nav.approach}</a>
         <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
         <Link href={t.footer.legalHref}>{t.footer.legalLabel}</Link>
@@ -360,6 +398,7 @@ export default function Site({ copy }) {
         <Hero t={copy} sceneRef={sceneRef} stageRef={stageRef} />
         <Proof t={copy} />
         <Services t={copy} />
+        <Government t={copy} />
         <Approach t={copy} />
         <Contact t={copy} />
       </main>
