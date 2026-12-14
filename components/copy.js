@@ -32,7 +32,7 @@ export const COPY = {
       items: [
         { id: "svc-cyber", icon: "shield", title: "Cybersecurity & compliance", body: "Prepare for audits, mature your security controls, and build a stronger compliance posture.", chips: ["ISO 27001", "SOC 2", "NIST", "SOX", "Law 25"] },
         { id: "svc-government", icon: "lock", isNew: true, title: "Government readiness", body: "Be ready to bid on contracts with Reliability or Secret security requirements: access controls, protected-information handling, and evidence.", chips: ["Reliability status", "Secret clearance", "Access controls"] },
-        { id: "svc-fractional", icon: "user", isNew: true, title: "Fractional IT & security leadership", body: "Practical compliance, security, and IT decisions from a senior leader for a few focused hours a week—without a full-time hire.", chips: ["Fractional CISO", "IT leadership", "Client & insurer reviews"] },
+        { id: "svc-fractional", icon: "user", isNew: true, title: "Fractional IT & security leadership", body: "Practical, not theoretical: compliance, security, and IT decisions from a senior leader for a few focused hours a week, sized to your company—without a full-time hire.", chips: ["Fractional CISO", "IT leadership", "Client & insurer reviews"] },
         { id: "svc-hardening", icon: "server", isNew: true, title: "Infrastructure hardening & endpoint protection", body: "Reduce exposure with infrastructure hardening and vulnerability management, plus Defender for Endpoint coverage across Windows, macOS, and Linux.", chips: ["Hardening", "Vulnerability management", "Defender for Endpoint"], noTranslateChip: 2 },
         { id: "svc-ma", icon: "merge", isNew: true, title: "M&A & due diligence", body: "Assess technology and cyber risk before a transaction, then plan the integration that follows.", chips: ["IT due diligence", "Cyber risk", "Integration"] },
         { id: "svc-ipo", icon: "chart", isNew: true, title: "IPO readiness", body: "Bring IT controls, security governance, and documentation to public-company standard.", chips: ["ITGC", "SOX", "Governance"] },
@@ -57,7 +57,7 @@ export const COPY = {
       tiles: [
         { title: "Reliability status", body: "Baseline personnel screening for people who handle protected government information and assets." },
         { title: "Secret clearance", body: "A higher level of personnel screening, for classified information up to Secret." },
-        { title: "Fractional, not full-time", body: "A few focused hours a week to get set up and stay ready." },
+        { title: "Fractional, not full-time", body: "A few focused hours a week to get set up and stay ready, instead of a full-time hire." },
       ],
       note: "Screening and clearances are granted by the government, not by an IT setup alone. We design to what each contract actually requires, and we don’t assume a standard cloud tenant is acceptable for Protected or Secret information.",
       cta: "Talk through your next bid",
@@ -68,7 +68,7 @@ export const COPY = {
       titleDim: "to implementation.",
       intro: "The person who advises you is the person who delivers. No handoffs to a junior bench.",
       steps: [
-        { title: "Review", body: "Start with a fixed-scope review: where you stand, what clients and insurers will ask, and what to fix first." },
+        { title: "Review", body: "Start with a fixed-scope review: where you stand, what clients and insurers will ask, and what to fix first, so your budget goes where it reduces the most risk." },
         { title: "Decide", body: "Weigh options, risks, and costs with the person who will lead the work." },
         { title: "Deliver", body: "The same principal through design, testing, and rollout." },
         { title: "Transfer", body: "Your team keeps the decisions, documentation, and know-how." },
@@ -118,7 +118,7 @@ export const COPY = {
       items: [
         { id: "svc-cyber", icon: "shield", title: "Cybersécurité et conformité", body: "Préparez vos équipes aux audits, faites mûrir vos contrôles et renforcez votre posture de conformité.", chips: ["ISO 27001", "SOC 2", "NIST", "SOX", "Loi 25"] },
         { id: "svc-government", icon: "lock", isNew: true, title: "Préparation aux contrats gouvernementaux", body: "Préparez-vous aux contrats assortis d’exigences de fiabilité ou de niveau Secret\u00a0: contrôles d’accès, traitement des renseignements protégés et preuves.", chips: ["Cote de fiabilité", "Autorisation Secret", "Contrôles d’accès"] },
-        { id: "svc-fractional", icon: "user", isNew: true, title: "Direction TI et sécurité à temps partiel", body: "Des décisions de conformité, de sécurité et de TI pragmatiques, prises par un dirigeant senior quelques heures ciblées par semaine\u00a0— sans embauche à temps plein.", chips: ["RSSI à temps partiel", "Leadership TI", "Revues clients et assureurs"] },
+        { id: "svc-fractional", icon: "user", isNew: true, title: "Direction TI et sécurité à temps partiel", body: "Du concret, pas de la théorie\u00a0: des décisions de conformité, de sécurité et de TI prises par un dirigeant senior quelques heures ciblées par semaine, à la mesure de votre entreprise\u00a0— sans embauche à temps plein.", chips: ["RSSI à temps partiel", "Leadership TI", "Revues clients et assureurs"] },
         { id: "svc-hardening", icon: "server", isNew: true, title: "Durcissement de l’infrastructure et protection des terminaux", body: "Réduisez l’exposition grâce au durcissement de l’infrastructure et à la gestion des vulnérabilités, avec Defender for Endpoint sur Windows, macOS et Linux.", chips: ["Durcissement", "Gestion des vulnérabilités", "Defender for Endpoint"], noTranslateChip: 2 },
         { id: "svc-ma", icon: "merge", isNew: true, title: "Fusions-acquisitions et vérification diligente", body: "Évaluez les risques technologiques et cyber avant la transaction, puis planifiez l’intégration.", chips: ["Vérif. diligente TI", "Risque cyber", "Intégration"] },
         { id: "svc-ipo", icon: "chart", isNew: true, title: "Préparation à l’introduction en bourse", body: "Amenez vos contrôles TI, votre gouvernance de la sécurité et votre documentation au niveau d’une société ouverte.", chips: ["ITGC", "SOX", "Gouvernance"] },
@@ -143,7 +143,7 @@ export const COPY = {
       tiles: [
         { title: "Cote de fiabilité", body: "Vérification de base du personnel qui manipule des renseignements et des biens protégés du gouvernement." },
         { title: "Autorisation Secret", body: "Un niveau de vérification supérieur du personnel, pour les renseignements classifiés jusqu’au niveau Secret." },
-        { title: "À temps partiel, pas à temps plein", body: "Quelques heures ciblées par semaine pour vous mettre en place et rester prêt." },
+        { title: "À temps partiel, pas à temps plein", body: "Quelques heures ciblées par semaine pour vous mettre en place et rester prêt, plutôt qu’une embauche à temps plein." },
       ],
       note: "La cote de fiabilité et les autorisations de sécurité sont accordées par le gouvernement, et non par une simple configuration TI. Nous concevons selon les exigences réelles de chaque contrat et ne tenons pas pour acquis qu’un environnement infonuagique standard convient aux renseignements protégés ou Secret.",
       cta: "Parler de votre prochain appel d’offres",
@@ -154,7 +154,7 @@ export const COPY = {
       titleDim: "à la mise en œuvre.",
       intro: "La personne qui vous conseille est celle qui livre. Aucun relais, aucune équipe junior.",
       steps: [
-        { title: "Évaluer", body: "Commencez par une revue à portée fixe\u00a0: où vous en êtes, ce que clients et assureurs vous demanderont, et quoi corriger en premier." },
+        { title: "Évaluer", body: "Commencez par une revue à portée fixe\u00a0: où vous en êtes, ce que clients et assureurs vous demanderont, et quoi corriger en premier, pour que votre budget aille là où il réduit le plus le risque." },
         { title: "Décider", body: "Examinez les options, les risques et les coûts avec la personne qui dirigera le travail." },
         { title: "Livrer", body: "Le même principal, de la conception aux tests et au déploiement." },
         { title: "Transférer", body: "Votre équipe garde les décisions, la documentation et le savoir-faire." },
