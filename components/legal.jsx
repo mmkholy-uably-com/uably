@@ -17,7 +17,7 @@ export const PRIVACY = {
     altHref: "/fr/confidentialite/",
     altLabel: "FR",
     title: "Privacy Policy",
-    updated: "Last updated: September 9, 2026",
+    updated: "Last updated: December 25, 2026",
     intro:
       "Uably (\u201cUably\u201d, \u201cwe\u201d, \u201cus\u201d or \u201cour\u201d) respects your privacy and is committed to protecting the personal information you entrust to us. This Privacy Policy explains what personal information we collect, why we collect it, how we use and protect it, and the rights you have under Quebec\u2019s Act respecting the protection of personal information in the private sector, as modernized by Law 25 (An Act to modernize legislative provisions as regards the protection of personal information), and other applicable Canadian privacy laws.",
     sections: [
@@ -38,11 +38,11 @@ export const PRIVACY = {
         blocks: [
           "We only collect the personal information necessary for the purposes described in this policy. Depending on how you interact with us, this may include:",
           { list: [
-            "Information you provide directly \u2014 when you complete our contact form or email us: your name, email address, the subject of your message, and any details you choose to include about your organization, project, timeline or compliance needs.",
+            "Information you provide directly \u2014 when you email us: your name, email address, the subject of your message, and any details you choose to include about your organization, project, timeline or compliance needs.",
             "Booking information \u2014 if you schedule a discovery call, the scheduling details you provide through our booking tool.",
             "Technical and usage information \u2014 collected automatically when you visit our website, such as your IP address, approximate location, browser and device type, pages viewed, referring pages, and interactions with the site.",
           ] },
-          "We do not knowingly collect sensitive personal information (such as health, financial account or biometric data) through this website, and we ask that you not send such information through the contact form.",
+          "We do not knowingly collect sensitive personal information (such as health, financial account or biometric data) through this website, and we ask that you not send such information by email or through our booking tool.",
         ],
       },
       {
@@ -62,19 +62,22 @@ export const PRIVACY = {
       {
         h: "4. Consent",
         blocks: [
-          "By voluntarily providing your personal information through our contact form, email or booking tool, you consent to our collection and use of that information for the purposes described in this policy. Providing your personal information is optional, but some information is necessary for us to respond to you.",
-          "For non-essential technologies such as analytics cookies, we rely on your consent where required. You can withdraw your consent at any time (see \u201cCookies and tracking technologies\u201d and \u201cYour rights\u201d below). Withdrawing consent does not affect processing carried out before the withdrawal.",
+          "By voluntarily providing your personal information by email or through our booking tool, you consent to our collection and use of that information for the purposes described in this policy. Providing your personal information is optional, but some information is necessary for us to respond to you.",
+          "We use Google Analytics only if you accept it in our cookie banner. You can withdraw your consent at any time using the \u201cCookie settings\u201d link at the bottom of each page (see \u201cCookies and tracking technologies\u201d and \u201cYour rights\u201d below). Withdrawing consent does not affect processing carried out before the withdrawal.",
         ],
       },
       {
         h: "5. Cookies and tracking technologies",
         blocks: [
-          "Our website may use cookies and similar technologies. Strictly necessary cookies are required for the site to function. With your consent, we also use analytics technologies to measure and improve site performance.",
+          "Our website uses a small number of cookies and similar technologies. Some load on every visit. Google Analytics loads only if you accept it.",
           { list: [
-            "Analytics \u2014 we may use Google Analytics 4 to understand aggregate, de-identified usage patterns (pages visited, general location, device type). Google acts as our service provider for this purpose.",
-            "Content delivery and security \u2014 our hosting and content-delivery providers may set technical cookies to deliver the site securely and reliably.",
+            "Google Analytics 4 (only with your consent) \u2014 helps us understand how visitors use the site: pages visited, clicks on our booking and email links, general location and device type. It sets cookies that recognize your browser on a later visit. If you decline, or make no choice, it does not load. Google acts as our service provider for this purpose.",
+            "Cloudflare Web Analytics (every visit) \u2014 gives us basic visit and performance statistics, such as page views, referring pages, country, browser and device type. According to Cloudflare, it does not use cookies or browser storage, and does not fingerprint visitors. It does not depend on your choice in the cookie banner.",
+            "Google Fonts (every visit) \u2014 supplies the typefaces shown on the site. Your browser requests them from Google, which receives your IP address and basic browser information.",
+            "Content delivery and security (every visit) \u2014 our hosting and content-delivery providers, including Cloudflare, may set technical cookies to deliver the site securely and reliably.",
           ] },
-          "You can control or disable cookies through your browser settings, and you can opt out of Google Analytics using the Google Analytics opt-out browser add-on. Disabling cookies may affect some site features.",
+          "We store your cookie banner choice in your browser so that we do not ask you on every page. You can change it at any time using the \u201cCookie settings\u201d link at the bottom of each page. If you withdraw your consent, we stop Google Analytics and delete the cookies it set on our site.",
+          "You can also control or disable cookies through your browser settings, or use the Google Analytics opt-out browser add-on. Disabling cookies may affect some site features.",
         ],
       },
       {
@@ -82,8 +85,8 @@ export const PRIVACY = {
         blocks: [
           "We do not sell your personal information. We may share it with trusted third-party service providers who process it on our behalf and only in accordance with our instructions, such as:",
           { list: [
-            "Website hosting and content-delivery / security providers;",
-            "Web analytics providers (e.g., Google Analytics);",
+            "Website hosting, content-delivery, font and security providers (e.g., Cloudflare, Google Fonts);",
+            "Web analytics providers (Google Analytics, with your consent, and Cloudflare Web Analytics);",
             "Scheduling / booking tools used to arrange calls;",
             "Email and communication providers.",
           ] },
@@ -166,7 +169,7 @@ export const PRIVACY = {
     altHref: "/privacy/",
     altLabel: "EN",
     title: "Politique de confidentialit\u00e9",
-    updated: "Derni\u00e8re mise \u00e0 jour : 9 septembre 2026",
+    updated: "Derni\u00e8re mise \u00e0 jour : 25 d\u00e9cembre 2026",
     intro:
       "Uably (\u00ab Uably \u00bb, \u00ab nous \u00bb ou \u00ab notre \u00bb) respecte votre vie priv\u00e9e et s\u2019engage \u00e0 prot\u00e9ger les renseignements personnels que vous nous confiez. La pr\u00e9sente politique de confidentialit\u00e9 explique quels renseignements personnels nous recueillons, pourquoi nous les recueillons, comment nous les utilisons et les prot\u00e9geons, ainsi que les droits dont vous disposez en vertu de la Loi sur la protection des renseignements personnels dans le secteur priv\u00e9 du Qu\u00e9bec, telle que modernis\u00e9e par la Loi 25 (Loi modernisant des dispositions l\u00e9gislatives en mati\u00e8re de protection des renseignements personnels), et des autres lois canadiennes applicables en mati\u00e8re de protection de la vie priv\u00e9e.",
     sections: [
@@ -187,11 +190,11 @@ export const PRIVACY = {
         blocks: [
           "Nous ne recueillons que les renseignements personnels n\u00e9cessaires aux fins d\u00e9crites dans la pr\u00e9sente politique. Selon la fa\u00e7on dont vous interagissez avec nous, cela peut comprendre :",
           { list: [
-            "Renseignements que vous fournissez directement \u2014 lorsque vous remplissez notre formulaire de contact ou nous \u00e9crivez : votre nom, votre adresse courriel, le sujet de votre message et tout d\u00e9tail que vous choisissez d\u2019inclure sur votre organisation, votre projet, votre \u00e9ch\u00e9ancier ou vos besoins de conformit\u00e9.",
+            "Renseignements que vous fournissez directement \u2014 lorsque vous nous \u00e9crivez par courriel : votre nom, votre adresse courriel, le sujet de votre message et tout d\u00e9tail que vous choisissez d\u2019inclure sur votre organisation, votre projet, votre \u00e9ch\u00e9ancier ou vos besoins de conformit\u00e9.",
             "Renseignements de rendez-vous \u2014 si vous planifiez un appel d\u00e9couverte, les d\u00e9tails que vous fournissez au moyen de notre outil de prise de rendez-vous.",
             "Renseignements techniques et d\u2019utilisation \u2014 recueillis automatiquement lors de votre visite : adresse IP, localisation approximative, type de navigateur et d\u2019appareil, pages consult\u00e9es, pages r\u00e9f\u00e9rentes et interactions avec le site.",
           ] },
-          "Nous ne recueillons pas sciemment de renseignements personnels sensibles (donn\u00e9es de sant\u00e9, de compte financier ou biom\u00e9triques) au moyen de ce site, et nous vous demandons de ne pas transmettre de tels renseignements par le formulaire de contact.",
+          "Nous ne recueillons pas sciemment de renseignements personnels sensibles (donn\u00e9es de sant\u00e9, de compte financier ou biom\u00e9triques) au moyen de ce site, et nous vous demandons de ne pas transmettre de tels renseignements par courriel ou par notre outil de prise de rendez-vous.",
         ],
       },
       {
@@ -211,19 +214,22 @@ export const PRIVACY = {
       {
         h: "4. Consentement",
         blocks: [
-          "En fournissant volontairement vos renseignements personnels au moyen de notre formulaire, par courriel ou par notre outil de rendez-vous, vous consentez \u00e0 leur collecte et \u00e0 leur utilisation aux fins d\u00e9crites dans la pr\u00e9sente politique. La communication de vos renseignements est facultative, mais certains renseignements sont n\u00e9cessaires pour que nous puissions vous r\u00e9pondre.",
-          "Pour les technologies non essentielles comme les t\u00e9moins d\u2019analyse, nous nous fondons sur votre consentement lorsque requis. Vous pouvez retirer votre consentement en tout temps (voir \u00ab T\u00e9moins et technologies de suivi \u00bb et \u00ab Vos droits \u00bb). Le retrait n\u2019a pas d\u2019effet sur les traitements effectu\u00e9s avant celui-ci.",
+          "En fournissant volontairement vos renseignements personnels par courriel ou par notre outil de prise de rendez-vous, vous consentez \u00e0 leur collecte et \u00e0 leur utilisation aux fins d\u00e9crites dans la pr\u00e9sente politique. La communication de vos renseignements est facultative, mais certains renseignements sont n\u00e9cessaires pour que nous puissions vous r\u00e9pondre.",
+          "Nous utilisons Google Analytics seulement si vous l\u2019acceptez dans notre bandeau de t\u00e9moins. Vous pouvez retirer votre consentement en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page (voir \u00ab T\u00e9moins et technologies de suivi \u00bb et \u00ab Vos droits \u00bb). Le retrait n\u2019a pas d\u2019effet sur les traitements effectu\u00e9s avant celui-ci.",
         ],
       },
       {
         h: "5. T\u00e9moins (cookies) et technologies de suivi",
         blocks: [
-          "Notre site peut utiliser des t\u00e9moins et des technologies similaires. Les t\u00e9moins strictement n\u00e9cessaires sont requis au fonctionnement du site. Avec votre consentement, nous utilisons \u00e9galement des technologies d\u2019analyse pour mesurer et am\u00e9liorer la performance du site.",
+          "Notre site utilise un petit nombre de t\u00e9moins et de technologies similaires. Certains sont charg\u00e9s \u00e0 chaque visite. Google Analytics est charg\u00e9 seulement si vous l\u2019acceptez.",
           { list: [
-            "Analyse \u2014 nous pouvons utiliser Google Analytics 4 pour comprendre, de fa\u00e7on agr\u00e9g\u00e9e et d\u00e9personnalis\u00e9e, l\u2019utilisation du site (pages consult\u00e9es, localisation g\u00e9n\u00e9rale, type d\u2019appareil). Google agit comme fournisseur de services \u00e0 cette fin.",
-            "Diffusion de contenu et s\u00e9curit\u00e9 \u2014 nos fournisseurs d\u2019h\u00e9bergement et de diffusion peuvent d\u00e9poser des t\u00e9moins techniques pour livrer le site de fa\u00e7on s\u00e9curis\u00e9e et fiable.",
+            "Google Analytics 4 (seulement avec votre consentement) \u2014 nous aide \u00e0 comprendre l\u2019utilisation du site : pages consult\u00e9es, clics sur nos liens de prise de rendez-vous et de courriel, localisation g\u00e9n\u00e9rale et type d\u2019appareil. Il d\u00e9pose des t\u00e9moins qui reconnaissent votre navigateur lors d\u2019une visite ult\u00e9rieure. Si vous refusez, ou ne faites aucun choix, il n\u2019est pas charg\u00e9. Google agit comme fournisseur de services \u00e0 cette fin.",
+            "Cloudflare Web Analytics (\u00e0 chaque visite) \u2014 nous fournit des statistiques de base sur les visites et la performance, comme les pages vues, les pages r\u00e9f\u00e9rentes, le pays, le navigateur et le type d\u2019appareil. Selon Cloudflare, cet outil n\u2019utilise ni t\u00e9moins ni stockage du navigateur et ne cr\u00e9e pas d\u2019empreinte num\u00e9rique des visiteurs. Il ne d\u00e9pend pas de votre choix dans le bandeau de t\u00e9moins.",
+            "Google Fonts (\u00e0 chaque visite) \u2014 fournit les polices de caract\u00e8res du site. Votre navigateur les demande \u00e0 Google, qui re\u00e7oit votre adresse IP et des renseignements de base sur votre navigateur.",
+            "Diffusion de contenu et s\u00e9curit\u00e9 (\u00e0 chaque visite) \u2014 nos fournisseurs d\u2019h\u00e9bergement et de diffusion, dont Cloudflare, peuvent d\u00e9poser des t\u00e9moins techniques pour livrer le site de fa\u00e7on s\u00e9curis\u00e9e et fiable.",
           ] },
-          "Vous pouvez contr\u00f4ler ou d\u00e9sactiver les t\u00e9moins dans les param\u00e8tres de votre navigateur, et vous pouvez vous d\u00e9sinscrire de Google Analytics au moyen du module compl\u00e9mentaire de d\u00e9sactivation. La d\u00e9sactivation des t\u00e9moins peut affecter certaines fonctionnalit\u00e9s.",
+          "Nous conservons votre choix dans votre navigateur afin de ne pas vous poser la question \u00e0 chaque page. Vous pouvez le modifier en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page. Si vous retirez votre consentement, nous arr\u00eatons Google Analytics et supprimons les t\u00e9moins qu\u2019il a d\u00e9pos\u00e9s sur notre site.",
+          "Vous pouvez aussi contr\u00f4ler ou d\u00e9sactiver les t\u00e9moins dans les param\u00e8tres de votre navigateur, ou utiliser le module compl\u00e9mentaire de d\u00e9sactivation de Google Analytics. La d\u00e9sactivation des t\u00e9moins peut affecter certaines fonctionnalit\u00e9s.",
         ],
       },
       {
@@ -231,8 +237,8 @@ export const PRIVACY = {
         blocks: [
           "Nous ne vendons pas vos renseignements personnels. Nous pouvons les communiquer \u00e0 des fournisseurs de services de confiance qui les traitent en notre nom et uniquement selon nos instructions, notamment :",
           { list: [
-            "Fournisseurs d\u2019h\u00e9bergement et de diffusion / s\u00e9curit\u00e9 du site;",
-            "Fournisseurs d\u2019analyse Web (p. ex. Google Analytics);",
+            "Fournisseurs d\u2019h\u00e9bergement, de diffusion, de polices de caract\u00e8res et de s\u00e9curit\u00e9 du site (p. ex. Cloudflare, Google Fonts);",
+            "Fournisseurs d\u2019analyse Web (Google Analytics, avec votre consentement, et Cloudflare Web Analytics);",
             "Outils de prise de rendez-vous;",
             "Fournisseurs de courriel et de communication.",
           ] },
