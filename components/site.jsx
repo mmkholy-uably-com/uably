@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/seo";
-import { track } from "@/components/analytics";
+import { CookieSettingsButton, track } from "@/components/analytics";
 
 const LOGO_SRC = "/uably-logo.png";
 const THEME_KEY = "uably-homepage-theme";
@@ -51,6 +51,15 @@ function BookLink({ location, children }) {
     <a className="btn btn-primary" href={BOOKING_URL} target="_blank" rel="noopener noreferrer"
       onClick={() => track("book_call", { location })}>
       <span>{children}</span><Arrow />
+    </a>
+  );
+}
+
+function EmailLink({ location, email, className }) {
+  return (
+    <a className={className} href={`mailto:${email}`}
+      onClick={() => track("generate_lead", { method: "email", location })}>
+      {email}
     </a>
   );
 }
@@ -272,7 +281,7 @@ function Contact({ t }) {
           <div><span className="mono">{c.eyebrow}</span><h2>{c.title}</h2><p>{c.body}</p></div>
           <div className="actions">
             <BookLink location="contact">{c.primary}</BookLink>
-            <a className="btn btn-ghost" href={`mailto:${c.email}`}>{c.email}</a>
+            <EmailLink className="btn btn-ghost" location="contact" email={c.email} />
           </div>
         </div>
       </div>
@@ -291,8 +300,9 @@ function Footer({ t }) {
         <a href="#services">{t.nav.services}</a>
         <a href="#government">{t.nav.government}</a>
         <a href="#approach">{t.nav.approach}</a>
-        <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+        <EmailLink location="footer" email={t.contact.email} />
         <Link href={t.footer.legalHref}>{t.footer.legalLabel}</Link>
+        <CookieSettingsButton>{t.footer.cookies}</CookieSettingsButton>
         <span className="copy">© {new Date().getFullYear()} Uably. {t.footer.rights}.</span>
       </div>
     </footer>
