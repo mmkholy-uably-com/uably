@@ -73,7 +73,6 @@ export const PRIVACY = {
           { list: [
             "Google Analytics 4 (only with your consent) \u2014 helps us understand how visitors use the site: pages visited, clicks on our booking and email links, general location and device type. It sets cookies that recognize your browser on a later visit. If you decline, or make no choice, it does not load. Google acts as our service provider for this purpose.",
             "Cloudflare Web Analytics (every visit) \u2014 gives us basic visit and performance statistics, such as page views, referring pages, country, browser and device type. According to Cloudflare, it does not use cookies or browser storage, and does not fingerprint visitors. It does not depend on your choice in the cookie banner.",
-            "Google Fonts (every visit) \u2014 supplies the typefaces shown on the site. Your browser requests them from Google, which receives your IP address and basic browser information.",
             "Content delivery and security (every visit) \u2014 our hosting and content-delivery providers, including Cloudflare, may set technical cookies to deliver the site securely and reliably.",
           ] },
           "We store your cookie banner choice in your browser so that we do not ask you on every page. You can change it at any time using the \u201cCookie settings\u201d link at the bottom of each page. If you withdraw your consent, we stop Google Analytics and delete the cookies it set on our site.",
@@ -85,7 +84,7 @@ export const PRIVACY = {
         blocks: [
           "We do not sell your personal information. We may share it with trusted third-party service providers who process it on our behalf and only in accordance with our instructions, such as:",
           { list: [
-            "Website hosting, content-delivery, font and security providers (e.g., Cloudflare, Google Fonts);",
+            "Website hosting, content-delivery and security providers (e.g., Cloudflare);",
             "Web analytics providers (Google Analytics, with your consent, and Cloudflare Web Analytics);",
             "Scheduling / booking tools used to arrange calls;",
             "Email and communication providers.",
@@ -225,7 +224,6 @@ export const PRIVACY = {
           { list: [
             "Google Analytics 4 (seulement avec votre consentement) \u2014 nous aide \u00e0 comprendre l\u2019utilisation du site : pages consult\u00e9es, clics sur nos liens de prise de rendez-vous et de courriel, localisation g\u00e9n\u00e9rale et type d\u2019appareil. Il d\u00e9pose des t\u00e9moins qui reconnaissent votre navigateur lors d\u2019une visite ult\u00e9rieure. Si vous refusez, ou ne faites aucun choix, il n\u2019est pas charg\u00e9. Google agit comme fournisseur de services \u00e0 cette fin.",
             "Cloudflare Web Analytics (\u00e0 chaque visite) \u2014 nous fournit des statistiques de base sur les visites et la performance, comme les pages vues, les pages r\u00e9f\u00e9rentes, le pays, le navigateur et le type d\u2019appareil. Selon Cloudflare, cet outil n\u2019utilise ni t\u00e9moins ni stockage du navigateur et ne cr\u00e9e pas d\u2019empreinte num\u00e9rique des visiteurs. Il ne d\u00e9pend pas de votre choix dans le bandeau de t\u00e9moins.",
-            "Google Fonts (\u00e0 chaque visite) \u2014 fournit les polices de caract\u00e8res du site. Votre navigateur les demande \u00e0 Google, qui re\u00e7oit votre adresse IP et des renseignements de base sur votre navigateur.",
             "Diffusion de contenu et s\u00e9curit\u00e9 (\u00e0 chaque visite) \u2014 nos fournisseurs d\u2019h\u00e9bergement et de diffusion, dont Cloudflare, peuvent d\u00e9poser des t\u00e9moins techniques pour livrer le site de fa\u00e7on s\u00e9curis\u00e9e et fiable.",
           ] },
           "Nous conservons votre choix dans votre navigateur afin de ne pas vous poser la question \u00e0 chaque page. Vous pouvez le modifier en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page. Si vous retirez votre consentement, nous arr\u00eatons Google Analytics et supprimons les t\u00e9moins qu\u2019il a d\u00e9pos\u00e9s sur notre site.",
@@ -237,7 +235,7 @@ export const PRIVACY = {
         blocks: [
           "Nous ne vendons pas vos renseignements personnels. Nous pouvons les communiquer \u00e0 des fournisseurs de services de confiance qui les traitent en notre nom et uniquement selon nos instructions, notamment :",
           { list: [
-            "Fournisseurs d\u2019h\u00e9bergement, de diffusion, de polices de caract\u00e8res et de s\u00e9curit\u00e9 du site (p. ex. Cloudflare, Google Fonts);",
+            "Fournisseurs d\u2019h\u00e9bergement, de diffusion et de s\u00e9curit\u00e9 du site (p. ex. Cloudflare);",
             "Fournisseurs d\u2019analyse Web (Google Analytics, avec votre consentement, et Cloudflare Web Analytics);",
             "Outils de prise de rendez-vous;",
             "Fournisseurs de courriel et de communication.",
