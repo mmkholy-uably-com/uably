@@ -15,7 +15,7 @@ services:
       # Node LTS for the build (Next.js 14 requires Node >= 18).
       - key: NODE_VERSION
         value: "20.18.0"
-      # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = GA disabled.
+      # Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = lib/seo.js default.
       - key: NEXT_PUBLIC_GA_ID
         sync: false
       # Google Search Console HTML-tag verification token.

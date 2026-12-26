@@ -51,6 +51,16 @@ button{font-family:inherit}
 .btn-ghost{border-color:var(--line-strong);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--blue);background:var(--surface)}
 
+/* cookie choice (all pages) */
+.cookies{position:fixed;right:16px;bottom:16px;z-index:60;width:min(420px,calc(100vw - 32px));padding:20px 22px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--bg-elev);box-shadow:var(--shadow);font-size:14px;line-height:1.55}
+.cookies h2{margin:0 0 6px;font-size:17px;font-weight:500;letter-spacing:-.02em}
+.cookies p{margin:0 0 14px;color:var(--ink-dim)}
+.cookies a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cookies div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookies .btn{justify-content:center;min-height:44px;background:var(--surface)}
+.cookie-link{padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;cursor:pointer}
+.cookie-link:hover{color:var(--ink)}
+
 /* ─── Homepage ─── */
 .home h1,.home h2,.home h3,.home p{margin:0}
 .home h1,.home h2,.home h3{text-wrap:balance;letter-spacing:-.035em;font-weight:500}

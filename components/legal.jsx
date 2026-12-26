@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/site";
+import { CookieSettingsButton } from "@/components/analytics";
 import { CONTACT_EMAIL } from "@/lib/seo";
 
 const PRIVACY_EMAIL = "privacy@uably.com";
@@ -361,6 +362,7 @@ export default function LegalPage({ lang }) {
       <footer style={{ borderTop: "1px solid var(--line)", padding: "40px 0" }}>
         <div className="wrap" style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", fontSize: 13, color: "var(--ink-mute)" }}>
           <div>\u00a9 {new Date().getFullYear()} Uably. {lang === "fr" ? "Tous droits r\u00e9serv\u00e9s." : "All rights reserved."}</div>
+          <CookieSettingsButton>{lang === "fr" ? "Paramètres des témoins" : "Cookie settings"}</CookieSettingsButton>
           <Link href={t.backHref} style={{ color: "var(--blue-hi)" }}>{lang === "fr" ? "uably.com" : "uably.com"}</Link>
         </div>
       </footer>

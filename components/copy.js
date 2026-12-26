@@ -85,6 +85,7 @@ export const COPY = {
       rights: "All rights reserved",
       legalLabel: "Privacy Policy",
       legalHref: "/privacy/",
+      cookies: "Cookie settings",
     },
   },
   fr: {
@@ -171,6 +172,7 @@ export const COPY = {
       rights: "Tous droits réservés",
       legalLabel: "Politique de confidentialité",
       legalHref: "/fr/confidentialite/",
+      cookies: "Paramètres des témoins",
     },
   },
 };
