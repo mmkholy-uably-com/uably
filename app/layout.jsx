@@ -1,6 +1,7 @@
 import "./globals.css";
 import { SITE_URL, SITE_NAME, GSC_VERIFICATION } from "@/lib/seo";
 import { Analytics } from "@/components/analytics";
+import { Chat } from "@/components/chat";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Analytics />
+        <Chat />
         {children}
       </body>
     </html>

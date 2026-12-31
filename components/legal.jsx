@@ -72,6 +72,7 @@ export const PRIVACY = {
           "Our website uses a small number of cookies and similar technologies. Some load on every visit. Google Analytics loads only if you accept it.",
           { list: [
             "Google Analytics 4 (only with your consent) \u2014 helps us understand how visitors use the site: pages visited, clicks on our booking and email links, general location and device type. It sets cookies that recognize your browser on a later visit. If you decline, or make no choice, it does not load. Google acts as our service provider for this purpose.",
+            "Zoho SalesIQ (only when you enable chat) \u2014 provides chat and may use cookies or similar technologies and collect information about your visit. Zoho receives information you choose to share in the conversation.",
             "Cloudflare Web Analytics (every visit) \u2014 gives us basic visit and performance statistics, such as page views, referring pages, country, browser and device type. According to Cloudflare, it does not use cookies or browser storage, and does not fingerprint visitors. It does not depend on your choice in the cookie banner.",
             "Content delivery and security (every visit) \u2014 our hosting and content-delivery providers, including Cloudflare, may set technical cookies to deliver the site securely and reliably.",
           ] },
@@ -86,6 +87,7 @@ export const PRIVACY = {
           { list: [
             "Website hosting, content-delivery and security providers (e.g., Cloudflare);",
             "Web analytics providers (Google Analytics, with your consent, and Cloudflare Web Analytics);",
+            "Chat and communication provider Zoho SalesIQ, when you enable chat;",
             "Scheduling / booking tools used to arrange calls;",
             "Email and communication providers.",
           ] },
@@ -223,6 +225,7 @@ export const PRIVACY = {
           "Notre site utilise un petit nombre de t\u00e9moins et de technologies similaires. Certains sont charg\u00e9s \u00e0 chaque visite. Google Analytics est charg\u00e9 seulement si vous l\u2019acceptez.",
           { list: [
             "Google Analytics 4 (seulement avec votre consentement) \u2014 nous aide \u00e0 comprendre l\u2019utilisation du site : pages consult\u00e9es, clics sur nos liens de prise de rendez-vous et de courriel, localisation g\u00e9n\u00e9rale et type d\u2019appareil. Il d\u00e9pose des t\u00e9moins qui reconnaissent votre navigateur lors d\u2019une visite ult\u00e9rieure. Si vous refusez, ou ne faites aucun choix, il n\u2019est pas charg\u00e9. Google agit comme fournisseur de services \u00e0 cette fin.",
+            "Zoho SalesIQ (seulement lorsque vous activez la discussion) \u2014 fournit le service de discussion et peut utiliser des témoins ou des technologies similaires et recueillir des renseignements sur votre visite. Zoho reçoit les renseignements que vous choisissez de communiquer dans la conversation.",
             "Cloudflare Web Analytics (\u00e0 chaque visite) \u2014 nous fournit des statistiques de base sur les visites et la performance, comme les pages vues, les pages r\u00e9f\u00e9rentes, le pays, le navigateur et le type d\u2019appareil. Selon Cloudflare, cet outil n\u2019utilise ni t\u00e9moins ni stockage du navigateur et ne cr\u00e9e pas d\u2019empreinte num\u00e9rique des visiteurs. Il ne d\u00e9pend pas de votre choix dans le bandeau de t\u00e9moins.",
             "Diffusion de contenu et s\u00e9curit\u00e9 (\u00e0 chaque visite) \u2014 nos fournisseurs d\u2019h\u00e9bergement et de diffusion, dont Cloudflare, peuvent d\u00e9poser des t\u00e9moins techniques pour livrer le site de fa\u00e7on s\u00e9curis\u00e9e et fiable.",
           ] },
@@ -237,6 +240,7 @@ export const PRIVACY = {
           { list: [
             "Fournisseurs d\u2019h\u00e9bergement, de diffusion et de s\u00e9curit\u00e9 du site (p. ex. Cloudflare);",
             "Fournisseurs d\u2019analyse Web (Google Analytics, avec votre consentement, et Cloudflare Web Analytics);",
+            "Zoho SalesIQ, fournisseur de discussion et de communication, lorsque vous activez la discussion;",
             "Outils de prise de rendez-vous;",
             "Fournisseurs de courriel et de communication.",
           ] },
