@@ -75,6 +75,14 @@ button{font-family:inherit}
 .cookies input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--blue)}
 /* Zoho's chat button sits in the same corner and would cover these buttons. */
 body:has(.cookies) .zsiq_theme1{visibility:hidden}
+
+/* Zoho's chat button and tooltip. The window itself: lib/chat-theme.js */
+#zsiq_float{background:linear-gradient(180deg,var(--blue-hi),var(--blue) 55%,var(--blue-lo));box-shadow:0 10px 30px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.25);font-family:var(--sans)}
+#zsiq_float :is(.zsiq-chat-icn,.zsiq-close-icn){background:none;color:#fff}
+#zs-fl-tip{border:1px solid var(--line-strong);background:var(--bg-elev);box-shadow:var(--shadow);font-family:var(--sans)}
+#zs-fl-tip .zsiq-clr3{color:var(--ink)}
+#zs-fl-tip .zsiq-clr6{color:var(--ink-dim)}
+#zs-tip-close{background:var(--surface);color:var(--ink)}
 .cookie-link{padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit;cursor:pointer}
 .cookie-link:hover{color:var(--ink)}
 
