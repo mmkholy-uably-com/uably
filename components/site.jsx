@@ -5,7 +5,9 @@ import Link from "next/link";
 import { BOOKING_URL } from "@/lib/seo";
 import { CookieSettingsButton, track } from "@/components/analytics";
 
-const LOGO_SRC = "/uably-logo.png";
+const LOGO_SRC = "/uably-mark.png";
+const WORDMARK_SRC = "/uably-wordmark.png";
+const DARK_WORDMARK_SRC = "/uably-wordmark-dark.png";
 const THEME_KEY = "uably-homepage-theme";
 const LOGO_DEPTH = 18;
 
@@ -26,15 +28,13 @@ const ICONS = {
 
 // Shared by the legal pages.
 export function Logo({ size = 32 }) {
-  const h = Math.round(size * 1.15);
-  const w = Math.round(h * (213 / 254));
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
+    <span className="uably-wordmark" role="img" aria-label="Uably" style={{ "--wordmark-width": `${Math.round(size * 3.2)}px` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LOGO_SRC} alt="Uably" width={w} height={h}
-        style={{ display: "block", objectFit: "contain", marginRight: 2 }} />
-      <span style={{ fontSize: size * 0.78, fontWeight: 500, letterSpacing: "-0.03em" }}>ably</span>
-    </div>
+      <img className="uably-wordmark-light" src={WORDMARK_SRC} alt="" width="880" height="342" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="uably-wordmark-dark" src={DARK_WORDMARK_SRC} alt="" width="880" height="342" />
+    </span>
   );
 }
 
@@ -98,8 +98,7 @@ function Header({ t }) {
     <header className="top">
       <div className="wrap bar">
         <a className="brand" href="#main" aria-label="Uably">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO_SRC} alt="" width="26" height="31" /><span translate="no">ably</span>
+          <Logo size={32} />
         </a>
         <nav className="nav" aria-label={t.nav.aria}>
           <a href="#services">{t.nav.services}</a>
@@ -294,8 +293,7 @@ function Footer({ t }) {
     <footer>
       <div className="wrap foot">
         <span className="brand" aria-label="Uably">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO_SRC} alt="" width="20" height="24" /><span translate="no">ably</span>
+          <Logo size={27} />
         </span>
         <a href="#services">{t.nav.services}</a>
         <a href="#government">{t.nav.government}</a>
