@@ -17,7 +17,7 @@ export const PRIVACY = {
     altHref: "/fr/confidentialite/",
     altLabel: "FR",
     title: "Privacy Policy",
-    updated: "Last updated: December 25, 2026",
+    updated: "Last updated: December 31, 2026",
     intro:
       "Uably (\u201cUably\u201d, \u201cwe\u201d, \u201cus\u201d or \u201cour\u201d) respects your privacy and is committed to protecting the personal information you entrust to us. This Privacy Policy explains what personal information we collect, why we collect it, how we use and protect it, and the rights you have under Quebec\u2019s Act respecting the protection of personal information in the private sector, as modernized by Law 25 (An Act to modernize legislative provisions as regards the protection of personal information), and other applicable Canadian privacy laws.",
     sections: [
@@ -40,9 +40,10 @@ export const PRIVACY = {
           { list: [
             "Information you provide directly \u2014 when you email us: your name, email address, the subject of your message, and any details you choose to include about your organization, project, timeline or compliance needs.",
             "Booking information \u2014 if you schedule a discovery call, the scheduling details you provide through our booking tool.",
+            "Live chat information \u2014 if you use our live chat: your messages and any contact details you give, such as your name, email address or phone number.",
             "Technical and usage information \u2014 collected automatically when you visit our website, such as your IP address, approximate location, browser and device type, pages viewed, referring pages, and interactions with the site.",
           ] },
-          "We do not knowingly collect sensitive personal information (such as health, financial account or biometric data) through this website, and we ask that you not send such information by email or through our booking tool.",
+          "We do not knowingly collect sensitive personal information (such as health, financial account or biometric data) through this website, and we ask that you not send such information by email, through our booking tool or in our live chat.",
         ],
       },
       {
@@ -50,10 +51,11 @@ export const PRIVACY = {
         blocks: [
           "We use your personal information for the following purposes:",
           { list: [
-            "To respond to your inquiries and communicate with you about our services;",
+            "To respond to your inquiries, including by live chat, and communicate with you about our services;",
             "To schedule and conduct discovery calls and consultations you request;",
             "To provide, operate, maintain and secure our website;",
             "To understand how our website is used and to improve its content and performance;",
+            "To see which pages you view and when you return, if you accept live chat and visit tracking, so that we can answer you and follow up on your interest in our services;",
             "To comply with our legal and regulatory obligations.",
           ] },
           "We will not use your personal information for a new purpose that is incompatible with those above without first obtaining your consent, unless permitted or required by law.",
@@ -62,20 +64,21 @@ export const PRIVACY = {
       {
         h: "4. Consent",
         blocks: [
-          "By voluntarily providing your personal information by email or through our booking tool, you consent to our collection and use of that information for the purposes described in this policy. Providing your personal information is optional, but some information is necessary for us to respond to you.",
-          "We use Google Analytics only if you accept it in our cookie banner. You can withdraw your consent at any time using the \u201cCookie settings\u201d link at the bottom of each page (see \u201cCookies and tracking technologies\u201d and \u201cYour rights\u201d below). Withdrawing consent does not affect processing carried out before the withdrawal.",
+          "By voluntarily providing your personal information by email, through our booking tool or in our live chat, you consent to our collection and use of that information for the purposes described in this policy. Providing your personal information is optional, but some information is necessary for us to respond to you.",
+          "We use Google Analytics and Zoho SalesIQ only if you accept them in our cookie banner. You choose each one separately, and you can withdraw your consent at any time using the \u201cCookie settings\u201d link at the bottom of each page (see \u201cCookies and tracking technologies\u201d and \u201cYour rights\u201d below). Withdrawing consent does not affect processing carried out before the withdrawal.",
         ],
       },
       {
         h: "5. Cookies and tracking technologies",
         blocks: [
-          "Our website uses a small number of cookies and similar technologies. Some load on every visit. Google Analytics loads only if you accept it.",
+          "Our website uses a small number of cookies and similar technologies. Some load on every visit. Google Analytics and Zoho SalesIQ load only if you accept them.",
           { list: [
             "Google Analytics 4 (only with your consent) \u2014 helps us understand how visitors use the site: pages visited, clicks on our booking and email links, general location and device type. It sets cookies that recognize your browser on a later visit. If you decline, or make no choice, it does not load. Google acts as our service provider for this purpose.",
+            "Zoho SalesIQ (only with your consent) \u2014 provides our live chat and visit tracking. It shows us the pages you view, when you return, your IP address, general location, browser and device type, and the messages and contact details you send in the chat. It sets cookies that recognize your browser on a later visit. If you decline, or make no choice, it does not load and the chat is not available; you can still email us or book a call. Zoho acts as our service provider for this purpose.",
             "Cloudflare Web Analytics (every visit) \u2014 gives us basic visit and performance statistics, such as page views, referring pages, country, browser and device type. According to Cloudflare, it does not use cookies or browser storage, and does not fingerprint visitors. It does not depend on your choice in the cookie banner.",
             "Content delivery and security (every visit) \u2014 our hosting and content-delivery providers, including Cloudflare, may set technical cookies to deliver the site securely and reliably.",
           ] },
-          "We store your cookie banner choice in your browser so that we do not ask you on every page. You can change it at any time using the \u201cCookie settings\u201d link at the bottom of each page. If you withdraw your consent, we stop Google Analytics and delete the cookies it set on our site.",
+          "We store your cookie banner choices in your browser so that we do not ask you on every page. You can change them at any time using the \u201cCookie settings\u201d link at the bottom of each page. If you withdraw your consent for Google Analytics or Zoho SalesIQ, we stop it and delete the cookies it set on our site. Cookies that Zoho set on its own domains stay until they expire or you delete them in your browser.",
           "You can also control or disable cookies through your browser settings, or use the Google Analytics opt-out browser add-on. Disabling cookies may affect some site features.",
         ],
       },
@@ -86,6 +89,7 @@ export const PRIVACY = {
           { list: [
             "Website hosting, content-delivery and security providers (e.g., Cloudflare);",
             "Web analytics providers (Google Analytics, with your consent, and Cloudflare Web Analytics);",
+            "Live chat and visit tracking provider (Zoho SalesIQ, with your consent);",
             "Scheduling / booking tools used to arrange calls;",
             "Email and communication providers.",
           ] },
@@ -95,7 +99,7 @@ export const PRIVACY = {
       {
         h: "7. Transfers of personal information outside Quebec",
         blocks: [
-          "Some of our service providers (for example, analytics, hosting and scheduling tools) may store or process personal information outside Quebec, including in the United States. Before entrusting personal information to a provider outside Quebec, we conduct a privacy assessment as required by Law 25 to ensure the information receives adequate protection, and we put appropriate contractual safeguards in place.",
+          "Some of our service providers (for example, analytics, live chat, hosting and scheduling tools) may store or process personal information outside Quebec, including in the United States. Before entrusting personal information to a provider outside Quebec, we conduct a privacy assessment as required by Law 25 to ensure the information receives adequate protection, and we put appropriate contractual safeguards in place.",
         ],
       },
       {
@@ -168,7 +172,7 @@ export const PRIVACY = {
     altHref: "/privacy/",
     altLabel: "EN",
     title: "Politique de confidentialit\u00e9",
-    updated: "Derni\u00e8re mise \u00e0 jour : 25 d\u00e9cembre 2026",
+    updated: "Derni\u00e8re mise \u00e0 jour : 31 d\u00e9cembre 2026",
     intro:
       "Uably (\u00ab Uably \u00bb, \u00ab nous \u00bb ou \u00ab notre \u00bb) respecte votre vie priv\u00e9e et s\u2019engage \u00e0 prot\u00e9ger les renseignements personnels que vous nous confiez. La pr\u00e9sente politique de confidentialit\u00e9 explique quels renseignements personnels nous recueillons, pourquoi nous les recueillons, comment nous les utilisons et les prot\u00e9geons, ainsi que les droits dont vous disposez en vertu de la Loi sur la protection des renseignements personnels dans le secteur priv\u00e9 du Qu\u00e9bec, telle que modernis\u00e9e par la Loi 25 (Loi modernisant des dispositions l\u00e9gislatives en mati\u00e8re de protection des renseignements personnels), et des autres lois canadiennes applicables en mati\u00e8re de protection de la vie priv\u00e9e.",
     sections: [
@@ -191,9 +195,10 @@ export const PRIVACY = {
           { list: [
             "Renseignements que vous fournissez directement \u2014 lorsque vous nous \u00e9crivez par courriel : votre nom, votre adresse courriel, le sujet de votre message et tout d\u00e9tail que vous choisissez d\u2019inclure sur votre organisation, votre projet, votre \u00e9ch\u00e9ancier ou vos besoins de conformit\u00e9.",
             "Renseignements de rendez-vous \u2014 si vous planifiez un appel d\u00e9couverte, les d\u00e9tails que vous fournissez au moyen de notre outil de prise de rendez-vous.",
+            "Renseignements de clavardage \u2014 si vous utilisez notre clavardage : vos messages et les coordonn\u00e9es que vous fournissez, comme votre nom, votre adresse courriel ou votre num\u00e9ro de t\u00e9l\u00e9phone.",
             "Renseignements techniques et d\u2019utilisation \u2014 recueillis automatiquement lors de votre visite : adresse IP, localisation approximative, type de navigateur et d\u2019appareil, pages consult\u00e9es, pages r\u00e9f\u00e9rentes et interactions avec le site.",
           ] },
-          "Nous ne recueillons pas sciemment de renseignements personnels sensibles (donn\u00e9es de sant\u00e9, de compte financier ou biom\u00e9triques) au moyen de ce site, et nous vous demandons de ne pas transmettre de tels renseignements par courriel ou par notre outil de prise de rendez-vous.",
+          "Nous ne recueillons pas sciemment de renseignements personnels sensibles (donn\u00e9es de sant\u00e9, de compte financier ou biom\u00e9triques) au moyen de ce site, et nous vous demandons de ne pas transmettre de tels renseignements par courriel, par notre outil de prise de rendez-vous ou dans notre clavardage.",
         ],
       },
       {
@@ -201,10 +206,11 @@ export const PRIVACY = {
         blocks: [
           "Nous utilisons vos renseignements personnels aux fins suivantes :",
           { list: [
-            "R\u00e9pondre \u00e0 vos demandes et communiquer avec vous au sujet de nos services;",
+            "R\u00e9pondre \u00e0 vos demandes, y compris par clavardage, et communiquer avec vous au sujet de nos services;",
             "Planifier et tenir les appels d\u00e9couverte et consultations que vous demandez;",
             "Fournir, exploiter, maintenir et s\u00e9curiser notre site Web;",
             "Comprendre l\u2019utilisation du site et en am\u00e9liorer le contenu et la performance;",
+            "Voir les pages que vous consultez et vos visites ult\u00e9rieures, si vous acceptez le clavardage et le suivi des visites, afin de vous r\u00e9pondre et de donner suite \u00e0 votre int\u00e9r\u00eat pour nos services;",
             "Respecter nos obligations l\u00e9gales et r\u00e9glementaires.",
           ] },
           "Nous n\u2019utiliserons pas vos renseignements \u00e0 une nouvelle fin incompatible avec celles ci-dessus sans obtenir votre consentement, sauf si la loi le permet ou l\u2019exige.",
@@ -213,20 +219,21 @@ export const PRIVACY = {
       {
         h: "4. Consentement",
         blocks: [
-          "En fournissant volontairement vos renseignements personnels par courriel ou par notre outil de prise de rendez-vous, vous consentez \u00e0 leur collecte et \u00e0 leur utilisation aux fins d\u00e9crites dans la pr\u00e9sente politique. La communication de vos renseignements est facultative, mais certains renseignements sont n\u00e9cessaires pour que nous puissions vous r\u00e9pondre.",
-          "Nous utilisons Google Analytics seulement si vous l\u2019acceptez dans notre bandeau de t\u00e9moins. Vous pouvez retirer votre consentement en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page (voir \u00ab T\u00e9moins et technologies de suivi \u00bb et \u00ab Vos droits \u00bb). Le retrait n\u2019a pas d\u2019effet sur les traitements effectu\u00e9s avant celui-ci.",
+          "En fournissant volontairement vos renseignements personnels par courriel, par notre outil de prise de rendez-vous ou dans notre clavardage, vous consentez \u00e0 leur collecte et \u00e0 leur utilisation aux fins d\u00e9crites dans la pr\u00e9sente politique. La communication de vos renseignements est facultative, mais certains renseignements sont n\u00e9cessaires pour que nous puissions vous r\u00e9pondre.",
+          "Nous utilisons Google Analytics et Zoho SalesIQ seulement si vous les acceptez dans notre bandeau de t\u00e9moins. Vous choisissez pour chacun s\u00e9par\u00e9ment et vous pouvez retirer votre consentement en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page (voir \u00ab T\u00e9moins et technologies de suivi \u00bb et \u00ab Vos droits \u00bb). Le retrait n\u2019a pas d\u2019effet sur les traitements effectu\u00e9s avant celui-ci.",
         ],
       },
       {
         h: "5. T\u00e9moins (cookies) et technologies de suivi",
         blocks: [
-          "Notre site utilise un petit nombre de t\u00e9moins et de technologies similaires. Certains sont charg\u00e9s \u00e0 chaque visite. Google Analytics est charg\u00e9 seulement si vous l\u2019acceptez.",
+          "Notre site utilise un petit nombre de t\u00e9moins et de technologies similaires. Certains sont charg\u00e9s \u00e0 chaque visite. Google Analytics et Zoho SalesIQ sont charg\u00e9s seulement si vous les acceptez.",
           { list: [
             "Google Analytics 4 (seulement avec votre consentement) \u2014 nous aide \u00e0 comprendre l\u2019utilisation du site : pages consult\u00e9es, clics sur nos liens de prise de rendez-vous et de courriel, localisation g\u00e9n\u00e9rale et type d\u2019appareil. Il d\u00e9pose des t\u00e9moins qui reconnaissent votre navigateur lors d\u2019une visite ult\u00e9rieure. Si vous refusez, ou ne faites aucun choix, il n\u2019est pas charg\u00e9. Google agit comme fournisseur de services \u00e0 cette fin.",
+            "Zoho SalesIQ (seulement avec votre consentement) \u2014 fournit notre clavardage et le suivi des visites. Il nous indique les pages que vous consultez, vos visites ult\u00e9rieures, votre adresse IP, votre localisation g\u00e9n\u00e9rale, votre navigateur et votre type d\u2019appareil, ainsi que les messages et les coordonn\u00e9es que vous envoyez dans le clavardage. Il d\u00e9pose des t\u00e9moins qui reconnaissent votre navigateur lors d\u2019une visite ult\u00e9rieure. Si vous refusez, ou ne faites aucun choix, il n\u2019est pas charg\u00e9 et le clavardage n\u2019est pas offert; vous pouvez toujours nous \u00e9crire par courriel ou r\u00e9server un appel. Zoho agit comme fournisseur de services \u00e0 cette fin.",
             "Cloudflare Web Analytics (\u00e0 chaque visite) \u2014 nous fournit des statistiques de base sur les visites et la performance, comme les pages vues, les pages r\u00e9f\u00e9rentes, le pays, le navigateur et le type d\u2019appareil. Selon Cloudflare, cet outil n\u2019utilise ni t\u00e9moins ni stockage du navigateur et ne cr\u00e9e pas d\u2019empreinte num\u00e9rique des visiteurs. Il ne d\u00e9pend pas de votre choix dans le bandeau de t\u00e9moins.",
             "Diffusion de contenu et s\u00e9curit\u00e9 (\u00e0 chaque visite) \u2014 nos fournisseurs d\u2019h\u00e9bergement et de diffusion, dont Cloudflare, peuvent d\u00e9poser des t\u00e9moins techniques pour livrer le site de fa\u00e7on s\u00e9curis\u00e9e et fiable.",
           ] },
-          "Nous conservons votre choix dans votre navigateur afin de ne pas vous poser la question \u00e0 chaque page. Vous pouvez le modifier en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page. Si vous retirez votre consentement, nous arr\u00eatons Google Analytics et supprimons les t\u00e9moins qu\u2019il a d\u00e9pos\u00e9s sur notre site.",
+          "Nous conservons vos choix dans votre navigateur afin de ne pas vous poser la question \u00e0 chaque page. Vous pouvez les modifier en tout temps au moyen du lien \u00ab Param\u00e8tres des t\u00e9moins \u00bb au bas de chaque page. Si vous retirez votre consentement \u00e0 Google Analytics ou \u00e0 Zoho SalesIQ, nous arr\u00eatons l\u2019outil et supprimons les t\u00e9moins qu\u2019il a d\u00e9pos\u00e9s sur notre site. Les t\u00e9moins que Zoho a d\u00e9pos\u00e9s sur ses propres domaines restent jusqu\u2019\u00e0 leur expiration ou jusqu\u2019\u00e0 ce que vous les supprimiez dans votre navigateur.",
           "Vous pouvez aussi contr\u00f4ler ou d\u00e9sactiver les t\u00e9moins dans les param\u00e8tres de votre navigateur, ou utiliser le module compl\u00e9mentaire de d\u00e9sactivation de Google Analytics. La d\u00e9sactivation des t\u00e9moins peut affecter certaines fonctionnalit\u00e9s.",
         ],
       },
@@ -237,6 +244,7 @@ export const PRIVACY = {
           { list: [
             "Fournisseurs d\u2019h\u00e9bergement, de diffusion et de s\u00e9curit\u00e9 du site (p. ex. Cloudflare);",
             "Fournisseurs d\u2019analyse Web (Google Analytics, avec votre consentement, et Cloudflare Web Analytics);",
+            "Fournisseur de clavardage et de suivi des visites (Zoho SalesIQ, avec votre consentement);",
             "Outils de prise de rendez-vous;",
             "Fournisseurs de courriel et de communication.",
           ] },
@@ -246,7 +254,7 @@ export const PRIVACY = {
       {
         h: "7. Communication de renseignements \u00e0 l\u2019ext\u00e9rieur du Qu\u00e9bec",
         blocks: [
-          "Certains de nos fournisseurs (par exemple pour l\u2019analyse, l\u2019h\u00e9bergement et la prise de rendez-vous) peuvent stocker ou traiter des renseignements personnels \u00e0 l\u2019ext\u00e9rieur du Qu\u00e9bec, notamment aux \u00c9tats-Unis. Avant de confier des renseignements \u00e0 un fournisseur situ\u00e9 hors Qu\u00e9bec, nous r\u00e9alisons une \u00e9valuation des facteurs relatifs \u00e0 la vie priv\u00e9e, comme l\u2019exige la Loi 25, afin de nous assurer que les renseignements b\u00e9n\u00e9ficient d\u2019une protection ad\u00e9quate, et nous mettons en place des garanties contractuelles appropri\u00e9es.",
+          "Certains de nos fournisseurs (par exemple pour l\u2019analyse, le clavardage, l\u2019h\u00e9bergement et la prise de rendez-vous) peuvent stocker ou traiter des renseignements personnels \u00e0 l\u2019ext\u00e9rieur du Qu\u00e9bec, notamment aux \u00c9tats-Unis. Avant de confier des renseignements \u00e0 un fournisseur situ\u00e9 hors Qu\u00e9bec, nous r\u00e9alisons une \u00e9valuation des facteurs relatifs \u00e0 la vie priv\u00e9e, comme l\u2019exige la Loi 25, afin de nous assurer que les renseignements b\u00e9n\u00e9ficient d\u2019une protection ad\u00e9quate, et nous mettons en place des garanties contractuelles appropri\u00e9es.",
         ],
       },
       {

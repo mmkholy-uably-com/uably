@@ -2,65 +2,88 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { GA_MEASUREMENT_ID, GTM_ID } from "@/lib/seo";
+import { GA_MEASUREMENT_ID, GTM_ID, SALESIQ_WIDGET_CODE, SALESIQ_WIDGET_URL } from "@/lib/seo";
 
-const CONSENT_KEY = "uably-analytics-consent";
-const CONSENT_EVENT = "uably:analytics-consent";
+// Each purpose has its own choice, as Law 25 requires.
+const CONSENT_KEYS = { analytics: "uably-analytics-consent", chat: "uably-chat-consent" };
+const PURPOSES = Object.keys(CONSENT_KEYS);
+const CONSENT_EVENT = "uably:cookie-consent";
 const SETTINGS_EVENT = "uably:cookie-settings";
+// Names of the cookies and storage entries Zoho SalesIQ sets on this site.
+const SALESIQ_STORAGE = /^(zld|zsiq|siq|_zldvfp|isiframeenabled|gdpr_)|-(_zldp|_zldt|_siqid|_uuid|mc_cid|mc_eid)$/i;
 
 const COPY = {
   en: {
     aria: "Cookie settings",
-    title: "Analytics cookies",
-    body: "With your permission, we use Google Analytics to understand how this site is used. Nothing is loaded from Google Analytics unless you accept, and the site works the same either way.",
+    title: "Your cookie choices",
+    body: "Nothing below loads unless you accept it, and you can change your mind at any time.",
     policy: "Privacy Policy",
     policyHref: "/privacy/",
-    decline: "Decline",
-    accept: "Accept",
-    current: { granted: "Current choice: accepted.", denied: "Current choice: declined." },
+    purposes: {
+      analytics: { name: "Analytics", text: "Google Analytics shows us how this site is used." },
+      chat: { name: "Live chat and visit tracking", text: "Zoho SalesIQ lets you chat with us, and shows us the pages you view and when you return." },
+    },
+    decline: "Decline all",
+    accept: "Accept all",
+    save: "Save my choices",
   },
   fr: {
     aria: "Paramètres des témoins",
-    title: "Témoins d’analyse",
-    body: "Avec votre permission, nous utilisons Google Analytics pour comprendre l’utilisation de ce site. Rien n’est chargé depuis Google Analytics sans votre accord, et le site fonctionne de la même façon dans les deux cas.",
+    title: "Vos choix de témoins",
+    body: "Rien de ce qui suit n’est chargé sans votre accord, et vous pouvez changer d’avis en tout temps.",
     policy: "Politique de confidentialité",
     policyHref: "/fr/confidentialite/",
-    decline: "Refuser",
-    accept: "Accepter",
-    current: { granted: "Choix actuel : accepté.", denied: "Choix actuel : refusé." },
+    purposes: {
+      analytics: { name: "Analyse", text: "Google Analytics nous montre comment ce site est utilisé." },
+      chat: { name: "Clavardage et suivi des visites", text: "Zoho SalesIQ vous permet de clavarder avec nous et nous indique les pages que vous consultez et vos visites ultérieures." },
+    },
+    decline: "Tout refuser",
+    accept: "Tout accepter",
+    save: "Enregistrer mes choix",
   },
 };
 
 // Kept in memory too, so a choice still holds for the visit when storage is blocked.
-let consent = null;
+const consent = { analytics: null, chat: null };
 
 function syncFromStorage() {
   try {
-    const saved = localStorage.getItem(CONSENT_KEY);
-    consent = saved === "granted" || saved === "denied" ? saved : null;
+    for (const purpose of PURPOSES) {
+      const saved = localStorage.getItem(CONSENT_KEYS[purpose]);
+      consent[purpose] = saved === "granted" || saved === "denied" ? saved : null;
+    }
   } catch {
-    // Storage is blocked: keep the in-memory choice.
+    // Storage is blocked: keep the in-memory choices.
   }
 }
 
 function applyConsent() {
-  if (consent === "granted") loadGoogle();
-  else if (typeof window.gtag === "function") unloadGoogle();
+  const dropGoogle = consent.analytics !== "granted" && typeof window.gtag === "function";
+  const dropChat = consent.chat !== "granted" && Boolean(window.$zoho?.salesiq);
+  if (dropGoogle || dropChat) {
+    if (dropGoogle) clearGoogle();
+    if (dropChat) clearChat();
+    stopAndReload();
+  } else {
+    if (consent.analytics === "granted") loadGoogle();
+    if (consent.chat === "granted") loadChat();
+  }
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 
-function choose(value) {
-  consent = value;
+function choose(choices) {
+  Object.assign(consent, choices);
   try {
-    localStorage.setItem(CONSENT_KEY, value);
+    for (const purpose of PURPOSES) localStorage.setItem(CONSENT_KEYS[purpose], consent[purpose]);
   } catch (error) {
-    console.warn("Cookie choice applied but could not be saved.", error);
+    console.warn("Cookie choices applied but could not be saved.", error);
   }
   applyConsent();
 }
 
-function addScript(src) {
+function addScript(src, id) {
   const script = document.createElement("script");
+  if (id) script.id = id;
   script.async = true;
   script.src = src;
   document.head.appendChild(script);
@@ -97,18 +120,47 @@ function loadGoogle() {
   addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
 }
 
-// Loaded scripts cannot be unloaded, so stop GA4, clear its cookies and reload.
-function unloadGoogle() {
-  window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
-  // ga-disable only blocks new events; GA4 still sends queued ones as the page
-  // unloads. The page is about to reload, so drop its outgoing requests.
-  window.fetch = () => new Promise(() => {});
-  navigator.sendBeacon = () => true;
+// The only place Zoho SalesIQ (live chat and visitor tracking) is loaded, and
+// only after the visitor accepts.
+let chatLang = null;
+function loadChat() {
+  if (window.$zoho?.salesiq) return;
+  const lang = location.pathname.startsWith("/fr") ? "fr" : "en";
+  chatLang = lang;
+  window.$zoho = window.$zoho || {};
+  window.$zoho.salesiq = { ready() { window.$zoho.salesiq.language?.(lang); } };
+  addScript(`${SALESIQ_WIDGET_URL}?wc=${SALESIQ_WIDGET_CODE}`, "zsiqscript");
+}
+
+function deleteCookies(isMatch) {
   const parts = location.hostname.split(".");
   const domains = ["", ...parts.map((_, i) => `; domain=${parts.slice(i).join(".")}`)];
-  for (const name of ["_ga", `_ga_${GA_MEASUREMENT_ID.replace(/^G-/, "")}`]) {
+  for (const name of document.cookie.split("; ").map((c) => c.split("=")[0]).filter(isMatch)) {
     for (const domain of domains) document.cookie = `${name}=; max-age=0; path=/${domain}`;
   }
+}
+
+function clearGoogle() {
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+  deleteCookies((name) => name === "_ga" || name.startsWith("_ga_"));
+}
+
+function clearChat() {
+  deleteCookies((name) => SALESIQ_STORAGE.test(name));
+  try {
+    for (const store of [localStorage, sessionStorage]) {
+      for (const key of Object.keys(store)) if (SALESIQ_STORAGE.test(key)) store.removeItem(key);
+    }
+  } catch {
+    // Storage is blocked, so Zoho could not use it either.
+  }
+}
+
+// Loaded scripts cannot be unloaded, so the page reloads without them. They
+// still send queued events as the page unloads: drop those requests.
+function stopAndReload() {
+  window.fetch = () => new Promise(() => {});
+  navigator.sendBeacon = () => true;
   location.reload();
 }
 
@@ -131,14 +183,14 @@ export function CookieSettingsButton({ children }) {
 export function Analytics() {
   const lang = usePathname()?.startsWith("/fr") ? "fr" : "en";
   const [open, setOpen] = useState(false);
-  const [choice, setChoice] = useState(null);
+  const [accepted, setAccepted] = useState({ analytics: false, chat: false });
   const panelRef = useRef(null);
   const openerRef = useRef(null);
 
   useEffect(() => {
     const onConsent = () => {
-      setChoice(consent);
-      setOpen(consent === null);
+      setAccepted({ analytics: consent.analytics === "granted", chat: consent.chat === "granted" });
+      setOpen(PURPOSES.some((purpose) => consent[purpose] === null));
     };
     const onSettings = (e) => {
       openerRef.current = e.detail;
@@ -150,7 +202,7 @@ export function Analytics() {
       applyConsent();
     };
     // Keep other tabs, and pages restored from the back/forward cache, in step.
-    const onStorage = (e) => { if (e.key === CONSENT_KEY || e.key === null) sync(); };
+    const onStorage = (e) => { if (e.key === null || Object.values(CONSENT_KEYS).includes(e.key)) sync(); };
     const onPageShow = (e) => { if (e.persisted) sync(); };
 
     window.addEventListener(CONSENT_EVENT, onConsent);
@@ -166,11 +218,16 @@ export function Analytics() {
     };
   }, []);
 
+  // Zoho cannot fully change language once loaded, so load the page afresh.
+  useEffect(() => {
+    if (chatLang && chatLang !== lang) location.reload();
+  }, [lang]);
+
   if (!open) return null;
 
   const t = COPY[lang];
-  const decide = (value) => {
-    choose(value);
+  const decide = (choices) => {
+    choose({ analytics: choices.analytics ? "granted" : "denied", chat: choices.chat ? "granted" : "denied" });
     openerRef.current?.focus({ preventScroll: true });
     openerRef.current = null;
   };
@@ -180,10 +237,17 @@ export function Analytics() {
       <p>
         {t.body} <a href={t.policyHref}>{t.policy}</a>
       </p>
-      {choice ? <p>{t.current[choice]}</p> : null}
+      {PURPOSES.map((purpose) => (
+        <label key={purpose}>
+          <input type="checkbox" checked={accepted[purpose]}
+            onChange={(e) => setAccepted({ ...accepted, [purpose]: e.target.checked })} />
+          <span><b>{t.purposes[purpose].name}</b> {t.purposes[purpose].text}</span>
+        </label>
+      ))}
       <div>
-        <button type="button" className="btn btn-ghost" onClick={() => decide("denied")}>{t.decline}</button>
-        <button type="button" className="btn btn-ghost" onClick={() => decide("granted")}>{t.accept}</button>
+        <button type="button" className="btn btn-ghost" onClick={() => decide({})}>{t.decline}</button>
+        <button type="button" className="btn btn-ghost" onClick={() => decide({ analytics: true, chat: true })}>{t.accept}</button>
+        <button type="button" className="btn btn-ghost" onClick={() => decide(accepted)}>{t.save}</button>
       </div>
     </section>
   );
