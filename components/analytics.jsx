@@ -22,7 +22,7 @@ const COPY = {
     policyHref: "/privacy/",
     purposes: {
       analytics: { name: "Analytics", text: "Google Analytics shows us how this site is used." },
-      chat: { name: "Live chat and visit tracking", text: "Zoho SalesIQ lets you chat with us, and shows us the pages you view and when you return." },
+      chat: { name: "Chat with our team", text: "Chat is powered by Zoho and includes visit tracking, such as pages viewed and return visits." },
     },
     decline: "Decline all",
     accept: "Accept all",
@@ -36,7 +36,7 @@ const COPY = {
     policyHref: "/fr/confidentialite/",
     purposes: {
       analytics: { name: "Analyse", text: "Google Analytics nous montre comment ce site est utilisé." },
-      chat: { name: "Clavardage et suivi des visites", text: "Zoho SalesIQ vous permet de clavarder avec nous et nous indique les pages que vous consultez et vos visites ultérieures." },
+      chat: { name: "Clavardez avec notre équipe", text: "Le clavardage est fourni par Zoho et comprend le suivi des visites, notamment les pages consultées et les visites ultérieures." },
     },
     decline: "Tout refuser",
     accept: "Tout accepter",
