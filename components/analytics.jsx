@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { themeChat } from "@/lib/chat-theme";
 import { GA_MEASUREMENT_ID, GTM_ID, SALESIQ_WIDGET_CODE, SALESIQ_WIDGET_URL } from "@/lib/seo";
 
 // Each purpose has its own choice, as Law 25 requires.
@@ -129,6 +130,7 @@ function loadChat() {
   chatLang = lang;
   window.$zoho = window.$zoho || {};
   window.$zoho.salesiq = { ready() { window.$zoho.salesiq.language?.(lang); } };
+  themeChat();
   addScript(`${SALESIQ_WIDGET_URL}?wc=${SALESIQ_WIDGET_CODE}`, "zsiqscript");
 }
 
