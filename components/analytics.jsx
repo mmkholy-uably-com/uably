@@ -10,7 +10,7 @@ const PURPOSES = Object.keys(CONSENT_KEYS);
 const CONSENT_EVENT = "uably:cookie-consent";
 const SETTINGS_EVENT = "uably:cookie-settings";
 // Names of the cookies and storage entries Zoho SalesIQ sets on this site.
-const SALESIQ_STORAGE = /^(zld|zsiq|siq|_zldvfp|isiframeenabled|gdpr_)|-(_zldp|_zldt|_siqid|_uuid|mc_cid|mc_eid)$/i;
+const SALESIQ_STORAGE = /^(zld|zsiq|siq|_zldvfp|isiframeenabled|gdpr_|utsdb$)|-(_zldp|_zldt|_siqid|_uuid|mc_cid|mc_eid)$/i;
 
 const COPY = {
   en: {
