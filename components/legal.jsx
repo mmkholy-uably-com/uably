@@ -347,7 +347,7 @@ export default function LegalPage({ lang }) {
         <div className="wrap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
           <Link href={t.backHref} aria-label="Uably home"><Logo size={30} /></Link>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <Link href={t.altHref} hrefLang={t.altLabel.toLowerCase()} style={{ fontSize: 12, fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.06em", padding: "6px 12px", borderRadius: 999, border: "1px solid var(--line-strong)", color: "var(--ink-dim)" }}>{t.altLabel}</Link>
+            <Link href={t.altHref} hrefLang={t.altLabel.toLowerCase()} style={{ fontSize: 12, letterSpacing: "0.06em", padding: "6px 12px", borderRadius: 999, border: "1px solid var(--line-strong)", color: "var(--ink-dim)" }}>{t.altLabel}</Link>
             <Link href={t.backHref} className="btn btn-ghost" style={{ padding: "9px 16px", fontSize: 13 }}>{lang === "fr" ? "Retour au site" : "Back to site"}</Link>
           </div>
         </div>
@@ -358,7 +358,7 @@ export default function LegalPage({ lang }) {
           <div className="wrap" style={{ maxWidth: 860 }}>
             <p className="eyebrow" style={{ marginBottom: 16 }}>{lang === "fr" ? "Juridique" : "Legal"}</p>
             <h1 className="display" style={{ fontSize: "clamp(36px, 5vw, 60px)", margin: "0 0 14px", letterSpacing: "-0.03em" }}>{t.title}</h1>
-            <p style={{ color: "var(--ink-mute)", fontSize: 14, fontFamily: "JetBrains Mono, monospace", letterSpacing: "0.05em", margin: "0 0 32px" }}>{t.updated}</p>
+            <p style={{ color: "var(--ink-mute)", fontSize: 14, letterSpacing: "0.05em", margin: "0 0 32px" }}>{t.updated}</p>
             <p style={{ color: "var(--ink)", fontSize: 17, lineHeight: 1.7, margin: "0 0 48px" }}>{t.intro}</p>
 
             {t.sections.map((s, i) => (
