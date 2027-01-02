@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BOOKING_URL } from "@/lib/seo";
 import { CookieSettingsButton, track } from "@/components/analytics";
+import { Mark } from "@/components/mark";
 
-const LOGO_SRC = "/uably-mark.png";
 const WORDMARK_SRC = "/uably-wordmark.png";
 const DARK_WORDMARK_SRC = "/uably-wordmark-dark.png";
 const THEME_KEY = "uably-homepage-theme";
-const LOGO_DEPTH = 18;
 
 const ICONS = {
   shield: (<><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></>),
@@ -116,50 +115,20 @@ function Header({ t }) {
   );
 }
 
-function LogoMark() {
-  const layers = [];
-  for (let i = LOGO_DEPTH; i >= 0; i--) {
-    layers.push(
-      // eslint-disable-next-line @next/next/no-img-element
-      <img key={i} src={LOGO_SRC} alt="" className={i === 0 ? "face" : "side"}
-        style={{ transform: `translateZ(${(-i * 2.2).toFixed(1)}px)` }} />
-    );
-  }
-  return (
-    <div className="mark" style={{ "--logo": `url("${LOGO_SRC}")` }}>
-      {layers}
-      <span className="shine" />
-    </div>
-  );
-}
-
-function Hero({ t, sceneRef, stageRef }) {
+function Hero({ t }) {
   const h = t.hero;
   return (
     <section className="hero">
-      <div className="floor" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div>
-          <span className="badge"><b>{h.badge}</b><span>{h.badgeText}</span></span>
-          <h1><span>{h.title}</span><span className="grad">{h.titleGrad}</span></h1>
+          <h1><span>{h.title}</span> <span className="accent">{h.titleAccent}</span></h1>
           <p className="lede">{h.lede}</p>
           <div className="actions">
             <BookLink location="hero">{h.primary}</BookLink>
             <a className="btn btn-ghost" href="#services">{h.secondary}</a>
           </div>
         </div>
-        <div className="scene" ref={sceneRef} aria-hidden="true">
-          <div className="stage" ref={stageRef}>
-            <div className="shadow-floor" />
-            <div className="ring r2"><i /></div>
-            <div className="ring r1"><i /></div>
-            <div className="halo" />
-            <LogoMark />
-            <span className="tag3d t1">{h.tags[0]}</span>
-            <span className="tag3d t2">{h.tags[1]}</span>
-            <span className="tag3d t3">{h.tags[2]}</span>
-          </div>
-        </div>
+        <Mark />
       </div>
     </section>
   );
@@ -176,7 +145,7 @@ function Proof({ t }) {
         ))}
       </div>
       <div className="logos reveal">
-        <span className="mono">{t.experience.label}</span>
+        <span className="label">{t.experience.label}</span>
         <div>{t.experience.names.map((n) => <b key={n}>{n}</b>)}</div>
       </div>
     </div>
@@ -186,7 +155,7 @@ function Proof({ t }) {
 function SectionHead({ eyebrow, title, dim, intro }) {
   return (
     <div className="head reveal">
-      <div><span className="mono">{eyebrow}</span><h2><span>{title}</span> <span className="dim">{dim}</span></h2></div>
+      <div><span className="label">{eyebrow}</span><h2><span>{title}</span> <span className="dim">{dim}</span></h2></div>
       <p>{intro}</p>
     </div>
   );
@@ -199,10 +168,9 @@ function Services({ t }) {
       <div className="wrap">
         <SectionHead eyebrow={s.eyebrow} title={s.title} dim={s.titleDim} intro={s.intro} />
         <div className="cards">
-          {s.items.map((item, i) => (
+          {s.items.map((item) => (
             <article key={item.id} id={item.id} className={`card reveal${item.isNew ? " new" : ""}`}>
-              <span className="n">{String(i + 1).padStart(2, "0")}</span>
-              <div className="ic"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[item.icon]}</svg></div>
+              <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[item.icon]}</svg>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
               <div className="chips">
@@ -228,7 +196,7 @@ function Government({ t }) {
           <div className="gov-rows reveal">
             {g.rows.map((row) => (
               <div className="gov-row" key={row.label}>
-                <span className="mono">{row.label}</span>
+                <span className="label">{row.label}</span>
                 <p>{row.body}</p>
               </div>
             ))}
@@ -260,7 +228,7 @@ function Approach({ t }) {
         <div className="steps">
           {a.steps.map((step, i) => (
             <div className="step reveal" key={step.title}>
-              <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+              <span className="label">{i + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </div>
@@ -277,7 +245,7 @@ function Contact({ t }) {
     <section className="section" id="contact">
       <div className="wrap">
         <div className="cta reveal">
-          <div><span className="mono">{c.eyebrow}</span><h2>{c.title}</h2><p>{c.body}</p></div>
+          <div><span className="label">{c.eyebrow}</span><h2>{c.title}</h2><p>{c.body}</p></div>
           <div className="actions">
             <BookLink location="contact">{c.primary}</BookLink>
             <EmailLink className="btn btn-ghost" location="contact" email={c.email} />
@@ -307,103 +275,37 @@ function Footer({ t }) {
   );
 }
 
-function useHomeEffects(rootRef, sceneRef, stageRef) {
+function useReveal(rootRef) {
   useEffect(() => {
-    const root = rootRef.current;
-    const scene = sceneRef.current;
-    const stage = stageRef.current;
+    const reveals = rootRef.current.querySelectorAll(".reveal");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cleanups = [];
-
-    const reveals = root.querySelectorAll(".reveal");
     if (reduceMotion || !("IntersectionObserver" in window)) {
       reveals.forEach((el) => el.classList.add("in"));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
+      return undefined;
+    }
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
         }
-      }, { rootMargin: "0px 0px -8% 0px" });
-      reveals.forEach((el) => io.observe(el));
-      cleanups.push(() => io.disconnect());
-    }
-
-    if (reduceMotion) return () => cleanups.forEach((fn) => fn());
-
-    let target = { x: 8, y: -18 };
-    const current = { ...target };
-    let pointerActive = false;
-    const onPointer = (e) => {
-      if (e.pointerType !== "mouse") return;
-      pointerActive = true;
-      const r = scene.getBoundingClientRect();
-      const nx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-      const ny = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-      target = { x: 8 - ny * 22, y: -18 + nx * 50 };
-    };
-    window.addEventListener("pointermove", onPointer);
-    cleanups.push(() => window.removeEventListener("pointermove", onPointer));
-
-    let raf;
-    const frame = (time) => {
-      const idleX = pointerActive ? 0 : Math.sin(time / 2400) * 5;
-      const idleY = pointerActive ? 0 : Math.sin(time / 3100) * 14;
-      current.x += (target.x + idleX - current.x) * 0.06;
-      current.y += (target.y + idleY - current.y) * 0.06;
-      stage.style.setProperty("--rx", current.x.toFixed(2) + "deg");
-      stage.style.setProperty("--ry", current.y.toFixed(2) + "deg");
-      raf = requestAnimationFrame(frame);
-    };
-    raf = requestAnimationFrame(frame);
-    cleanups.push(() => cancelAnimationFrame(raf));
-
-    for (const card of root.querySelectorAll(".card")) {
-      let timer;
-      const move = (e) => {
-        if (e.pointerType !== "mouse") return;
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--cry", ((px - 0.5) * 12).toFixed(2) + "deg");
-        card.style.setProperty("--crx", ((0.5 - py) * 10).toFixed(2) + "deg");
-        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-        card.classList.add("tilt");
-      };
-      const leave = () => {
-        card.style.setProperty("--crx", "0deg");
-        card.style.setProperty("--cry", "0deg");
-        clearTimeout(timer);
-        timer = setTimeout(() => { if (!card.matches(":hover")) card.classList.remove("tilt"); }, 500);
-      };
-      card.addEventListener("pointermove", move);
-      card.addEventListener("pointerleave", leave);
-      cleanups.push(() => {
-        clearTimeout(timer);
-        card.removeEventListener("pointermove", move);
-        card.removeEventListener("pointerleave", leave);
-      });
-    }
-
-    return () => cleanups.forEach((fn) => fn());
-  }, [rootRef, sceneRef, stageRef]);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [rootRef]);
 }
 
 export default function Site({ copy }) {
   const rootRef = useRef(null);
-  const sceneRef = useRef(null);
-  const stageRef = useRef(null);
-  useHomeEffects(rootRef, sceneRef, stageRef);
+  useReveal(rootRef);
 
   return (
     <div className="home" ref={rootRef}>
       <a className="skip" href="#main">{copy.skip}</a>
       <Header t={copy} />
       <main id="main">
-        <Hero t={copy} sceneRef={sceneRef} stageRef={stageRef} />
+        <Hero t={copy} />
         <Proof t={copy} />
         <Services t={copy} />
         <Government t={copy} />

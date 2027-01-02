@@ -8,14 +8,11 @@ export const COPY = {
     theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
     book: "Book a call",
     hero: {
-      badge: "ADVISORY",
-      badgeText: "Cybersecurity · Transformation · Transactions",
       title: "Grow boldly.",
-      titleGrad: "Stay secure.",
+      titleAccent: "Stay secure.",
       lede: "One experienced principal for cybersecurity, cloud transformation, M&A due diligence, and IPO readiness—from strategy through implementation.",
       primary: "Speak with a principal",
       secondary: "Explore services",
-      tags: ["ISO 27001 · SOC 2", "M&A due diligence", "IPO readiness"],
     },
     stats: [
       { value: "20", suffix: "+", label: "years in enterprise IT" },
@@ -25,7 +22,7 @@ export const COPY = {
     ],
     experience: { label: "Experience", names: ["Microsoft", "IBM", "Air Canada", "Accenture", "Kyndryl"] },
     services: {
-      eyebrow: "01 — Services",
+      eyebrow: "Services",
       title: "Twelve disciplines.",
       titleDim: "Decades of depth.",
       intro: "Cybersecurity, technology, and transactions—every engagement led by the person who delivers it.",
@@ -45,7 +42,7 @@ export const COPY = {
       ],
     },
     government: {
-      eyebrow: "02 — Government",
+      eyebrow: "Government",
       title: "Reliability and Secret,",
       titleDim: "set up to bid.",
       intro: "Security requirements can screen out capable contractors before price even matters. We help you prepare for them.",
@@ -63,7 +60,7 @@ export const COPY = {
       cta: "Talk through your next bid",
     },
     approach: {
-      eyebrow: "03 — Approach",
+      eyebrow: "Approach",
       title: "From strategy",
       titleDim: "to implementation.",
       intro: "The person who advises you is the person who delivers. No handoffs to a junior bench.",
@@ -75,7 +72,7 @@ export const COPY = {
       ],
     },
     contact: {
-      eyebrow: "04 — Contact",
+      eyebrow: "Contact",
       title: "Your IT transformation starts here.",
       body: "A 30-minute conversation to define your priorities and the best path forward.",
       primary: "Schedule a consultation",
@@ -95,14 +92,11 @@ export const COPY = {
     theme: { toLight: "Activer le thème clair", toDark: "Activer le thème sombre" },
     book: "Rendez-vous",
     hero: {
-      badge: "CONSEIL",
-      badgeText: "Cybersécurité · Transformation · Transactions",
       title: "Visez plus grand.",
-      titleGrad: "Restez protégé.",
+      titleAccent: "Restez protégé.",
       lede: "Un principal expérimenté pour vos programmes de cybersécurité, de transformation infonuagique, de vérification diligente lors de fusions-acquisitions et de préparation à l’introduction en bourse — de la stratégie à la mise en œuvre.",
       primary: "Parler à un principal",
       secondary: "Voir les services",
-      tags: ["ISO 27001 · SOC 2", "Vérif. diligente F&A", "Préparation PAPE"],
     },
     stats: [
       { value: "20", suffix: "+", label: "années en TI d’entreprise" },
@@ -112,7 +106,7 @@ export const COPY = {
     ],
     experience: { label: "Expérience", names: ["Microsoft", "IBM", "Air Canada", "Accenture", "Kyndryl"] },
     services: {
-      eyebrow: "01 — Services",
+      eyebrow: "Services",
       title: "Douze disciplines.",
       titleDim: "Des décennies d’expérience.",
       intro: "Cybersécurité, technologies et transactions — chaque mandat est dirigé par la personne qui le réalise.",
@@ -132,7 +126,7 @@ export const COPY = {
       ],
     },
     government: {
-      eyebrow: "02 — Gouvernement",
+      eyebrow: "Gouvernement",
       title: "Fiabilité et Secret,",
       titleDim: "prêts à soumissionner.",
       intro: "Les exigences de sécurité peuvent écarter des entrepreneurs compétents avant même que le prix compte. Nous vous aidons à vous y préparer.",
@@ -150,7 +144,7 @@ export const COPY = {
       cta: "Parler de votre prochain appel d’offres",
     },
     approach: {
-      eyebrow: "03 — Approche",
+      eyebrow: "Approche",
       title: "De la stratégie",
       titleDim: "à la mise en œuvre.",
       intro: "La personne qui vous conseille est celle qui livre. Aucun relais, aucune équipe junior.",
@@ -162,7 +156,7 @@ export const COPY = {
       ],
     },
     contact: {
-      eyebrow: "04 — Contact",
+      eyebrow: "Contact",
       title: "Votre transformation TI commence ici.",
       body: "Une conversation de 30 minutes pour cerner vos priorités et la meilleure voie à suivre.",
       primary: "Planifier une consultation",
