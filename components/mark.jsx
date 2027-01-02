@@ -17,6 +17,7 @@ uniform vec2 uSize;
 uniform vec2 uTurn;
 uniform float uSweep;
 uniform float uLight;
+uniform float uZoom;
 
 const float HALF_WIDTH = .185;
 const float ARM = 1.36;
@@ -64,8 +65,8 @@ vec3 studio(vec3 d){
 void main(){
   vec2 uv = (gl_FragCoord.xy * 2. - uSize) / uSize.y;
   vec3 ro = vec3(0., 0., 9.);
-  vec3 rd = normalize(vec3(uv * 1.72, -9.));
-  float pixel = 3.44 / uSize.y;
+  vec3 rd = normalize(vec3(uv * 1.72 / uZoom, -9.));
+  float pixel = 3.44 / (uSize.y * uZoom);
   mat2 yaw = rot(uTurn.y), pitch = rot(uTurn.x);
 
   vec3 o = ro, d = rd;
@@ -98,7 +99,9 @@ void main(){
 
   // Bow the flat faces slightly so highlights travel across them.
   float y = p.y + .0875;
-  vec2 outward = y < 0. ? normalize(p.xy) : vec2(sign(p.x), 0.);
+  // Ease into the bend, or the reflections show a seam where the arms end.
+  float turn = min(y, 0.);
+  vec2 outward = normalize(vec2(p.x, -turn * turn / (.45 - turn)));
   float across = y < 0. ? length(vec2(p.x, y)) - 1. : abs(p.x) - 1.;
   n = normalize(n + .34 * vec3(outward * across, p.z) / HALF_WIDTH);
 
@@ -144,7 +147,7 @@ function createRenderer(canvas) {
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   const uniform = (name) => gl.getUniformLocation(program, name);
-  const size = uniform("uSize"), turn = uniform("uTurn"), sweep = uniform("uSweep"), light = uniform("uLight");
+  const size = uniform("uSize"), turn = uniform("uTurn"), sweep = uniform("uSweep"), light = uniform("uLight"), zoom = uniform("uZoom");
 
   return {
     draw(view) {
@@ -152,6 +155,7 @@ function createRenderer(canvas) {
       gl.uniform2f(size, canvas.width, canvas.height);
       gl.uniform2f(turn, view.pitch, view.yaw);
       gl.uniform1f(sweep, view.sweep);
+      gl.uniform1f(zoom, view.zoom);
       gl.uniform1f(light, document.documentElement.dataset.theme === "light" ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
@@ -162,8 +166,23 @@ function createRenderer(canvas) {
   };
 }
 
+// Poses. `story` is the scroll position of the closing scene, see components/story.jsx.
+function heroPose(clock) {
+  return { yaw: -0.38 + Math.sin(clock * 0.42) * 0.3, pitch: 0.14 + Math.sin(clock * 0.31) * 0.035, zoom: 1, lean: 1 };
+}
+
+function storyPose(clock, { gather, door }) {
+  const away = 1 - door;
+  return {
+    yaw: (-0.6 + gather * 1.05) * away + Math.sin(clock * 0.42) * (0.05 + 0.1 * away),
+    pitch: 0.05 + 0.1 * away,
+    zoom: 0.56 + 0.44 * door,
+    lean: 0.25 + 0.75 * away,
+  };
+}
+
 // The flat logo is shown instead when JavaScript or WebGL is unavailable.
-export function Mark() {
+export function Mark({ story }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -190,9 +209,11 @@ export function Mark() {
     const draw = () => {
       // Turns in from the side, then settles into a slow sway.
       const arrive = still ? 0 : Math.exp(-clock * 1.5);
+      const pose = story ? storyPose(clock, story.current) : heroPose(clock);
       renderer.draw({
-        yaw: -0.38 + Math.sin(clock * 0.42) * 0.3 + eased.x * 0.28 - arrive * 1.1,
-        pitch: 0.14 + Math.sin(clock * 0.31) * 0.035 + eased.y * 0.14,
+        yaw: pose.yaw + eased.x * 0.28 * pose.lean - (story ? 0 : arrive * 1.1),
+        pitch: pose.pitch + eased.y * 0.14 * pose.lean,
+        zoom: pose.zoom,
         sweep: Math.sin(clock * 0.27) * 0.32,
       });
     };
@@ -267,7 +288,7 @@ export function Mark() {
       window.removeEventListener("pointermove", onPointer);
       renderer.dispose();
     };
-  }, []);
+  }, [story]);
 
   return (
     <div className="mark" ref={rootRef} aria-hidden="true">

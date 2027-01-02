@@ -71,9 +71,19 @@ export const COPY = {
         { title: "Transfer", body: "Your team keeps the decisions, documentation, and know-how." },
       ],
     },
+    centre: {
+      title: "U, at the centre.",
+      items: [
+        { id: "svc-cyber", icon: "shield", label: "Cybersecurity" },
+        { id: "svc-ma", icon: "merge", label: "M&A due diligence" },
+        { id: "svc-cloud", icon: "cloud", label: "Cloud transformation" },
+        { id: "svc-ipo", icon: "chart", label: "IPO readiness" },
+        { id: "svc-government", icon: "lock", label: "Government readiness" },
+        { id: "svc-fractional", icon: "user", label: "Fractional leadership" },
+      ],
+    },
     contact: {
-      eyebrow: "Contact",
-      title: "Your IT transformation starts here.",
+      title: "It all starts with U.",
       body: "A 30-minute conversation to define your priorities and the best path forward.",
       primary: "Schedule a consultation",
       email: "contact@uably.com",
@@ -155,9 +165,19 @@ export const COPY = {
         { title: "Transférer", body: "Votre équipe garde les décisions, la documentation et le savoir-faire." },
       ],
     },
+    centre: {
+      title: "Vous, au centre de tout.",
+      items: [
+        { id: "svc-cyber", icon: "shield", label: "Cybersécurité" },
+        { id: "svc-ma", icon: "merge", label: "Fusions-acquisitions" },
+        { id: "svc-cloud", icon: "cloud", label: "Infonuagique" },
+        { id: "svc-ipo", icon: "chart", label: "Introduction en bourse" },
+        { id: "svc-government", icon: "lock", label: "Contrats gouvernementaux" },
+        { id: "svc-fractional", icon: "user", label: "Direction à temps partiel" },
+      ],
+    },
     contact: {
-      eyebrow: "Contact",
-      title: "Votre transformation TI commence ici.",
+      title: "Tout commence avec vous.",
       body: "Une conversation de 30 minutes pour cerner vos priorités et la meilleure voie à suivre.",
       primary: "Planifier une consultation",
       email: "contact@uably.com",

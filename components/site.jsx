@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BOOKING_URL } from "@/lib/seo";
 import { CookieSettingsButton, track } from "@/components/analytics";
 import { Mark } from "@/components/mark";
+import { Story } from "@/components/story";
 
 const WORDMARK_SRC = "/uably-wordmark.png";
 const DARK_WORDMARK_SRC = "/uably-wordmark-dark.png";
@@ -239,20 +240,23 @@ function Approach({ t }) {
   );
 }
 
-function Contact({ t }) {
+function Closing({ t }) {
   const c = t.contact;
   return (
-    <section className="section" id="contact">
-      <div className="wrap">
-        <div className="cta reveal">
-          <div><span className="label">{c.eyebrow}</span><h2>{c.title}</h2><p>{c.body}</p></div>
-          <div className="actions">
-            <BookLink location="contact">{c.primary}</BookLink>
-            <EmailLink className="btn btn-ghost" location="contact" email={c.email} />
-          </div>
-        </div>
-      </div>
-    </section>
+    <Story
+      title={t.centre.title}
+      items={t.centre.items.map((item) => (
+        <a href={`#${item.id}`}>
+          <svg className="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[item.icon]}</svg>
+          <span>{item.label}</span>
+        </a>
+      ))}
+    >
+      <h2>{c.title}</h2>
+      <p>{c.body}</p>
+      <BookLink location="contact">{c.primary}</BookLink>
+      <EmailLink className="door-email" location="contact" email={c.email} />
+    </Story>
   );
 }
 
@@ -310,7 +314,7 @@ export default function Site({ copy }) {
         <Services t={copy} />
         <Government t={copy} />
         <Approach t={copy} />
-        <Contact t={copy} />
+        <Closing t={copy} />
       </main>
       <Footer t={copy} />
     </div>
